@@ -29,8 +29,7 @@ class StreamReader:
 
         If `base` is None, the byte is read from the current position in the stream.
         """
-        fmt = "B"
-        return self._read_int(fmt, base, offset)
+        pass
 
     def read_long(self, base, offset=0):
         """Return the int value of the four bytes at the file position defined by
@@ -40,47 +39,22 @@ class StreamReader:
         endian setting of this instance is used to interpret the byte layout of the
         long.
         """
-        fmt = "<L" if self._byte_order is LITTLE_ENDIAN else ">L"
-        return self._read_int(fmt, base, offset)
+        pass
 
     def read_short(self, base, offset=0):
         """Return the int value of the two bytes at the file position determined by
         `base` and `offset`, similarly to ``read_long()`` above."""
-        fmt = b"<H" if self._byte_order is LITTLE_ENDIAN else b">H"
-        return self._read_int(fmt, base, offset)
+        pass
 
     def read_str(self, char_count, base, offset=0):
         """Return a string containing the `char_count` bytes at the file position
         determined by self._base_offset + `base` + `offset`."""
+        pass
 
-        def str_struct(char_count):
-            format_ = "%ds" % char_count
-            return Struct(format_)
-
-        struct = str_struct(char_count)
-        chars = self._unpack_item(struct, base, offset)
-        unicode_str = chars.decode("UTF-8")
-        return unicode_str
-
-    def seek(self, base, offset=0):
-        location = self._base_offset + base + offset
-        self._stream.seek(location)
 
     def tell(self):
         """Allow pass-through tell() call."""
-        return self._stream.tell()
+        pass
 
-    def _read_bytes(self, byte_count, base, offset):
-        self.seek(base, offset)
-        bytes_ = self._stream.read(byte_count)
-        if len(bytes_) < byte_count:
-            raise UnexpectedEndOfFileError
-        return bytes_
 
-    def _read_int(self, fmt, base, offset):
-        struct = Struct(fmt)
-        return self._unpack_item(struct, base, offset)
 
-    def _unpack_item(self, struct, base, offset):
-        bytes_ = self._read_bytes(struct.size, base, offset)
-        return struct.unpack(bytes_)[0]

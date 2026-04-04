@@ -42,19 +42,7 @@ class Run(StoryChild):
         `WD_BREAK.COLUMN` where `WD_BREAK` is imported from `docx.enum.text`.
         `break_type` defaults to `WD_BREAK.LINE`.
         """
-        type_, clear = {
-            WD_BREAK.LINE: (None, None),
-            WD_BREAK.PAGE: ("page", None),
-            WD_BREAK.COLUMN: ("column", None),
-            WD_BREAK.LINE_CLEAR_LEFT: ("textWrapping", "left"),
-            WD_BREAK.LINE_CLEAR_RIGHT: ("textWrapping", "right"),
-            WD_BREAK.LINE_CLEAR_ALL: ("textWrapping", "all"),
-        }[break_type]
-        br = self._r.add_br()
-        if type_ is not None:
-            br.type = type_
-        if clear is not None:
-            br.clear = clear
+        pass
 
     def add_picture(
         self,
@@ -76,14 +64,12 @@ class Run(StoryChild):
         per-inch (dpi) value specified in the image file, defaulting to 72 dpi if no
         value is specified, as is often the case.
         """
-        inline = self.part.new_pic_inline(image_path_or_stream, width, height)
-        self._r.add_drawing(inline)
-        return InlineShape(inline)
+        pass
 
     def add_tab(self) -> None:
         """Add a ``<w:tab/>`` element at the end of the run, which Word interprets as a
         tab character."""
-        self._r.add_tab()
+        pass
 
     def add_text(self, text: str):
         """Returns a newly appended |_Text| object (corresponding to a new ``<w:t>``
@@ -92,8 +78,7 @@ class Run(StoryChild):
         Compare with the possibly more friendly approach of assigning text to the
         :attr:`Run.text` property.
         """
-        t = self._r.add_t(text)
-        return _Text(t)
+        pass
 
     @property
     def bold(self) -> bool | None:
@@ -103,19 +88,15 @@ class Run(StoryChild):
         the text unconditionally appears non-bold. When |None| the bold setting for this
         run is inherited from the style hierarchy.
         """
-        return self.font.bold
+        pass
 
-    @bold.setter
-    def bold(self, value: bool | None):
-        self.font.bold = value
 
     def clear(self):
         """Return reference to this run after removing all its content.
 
         All run formatting is preserved.
         """
-        self._r.clear_content()
-        return self
+        pass
 
     @property
     def contains_page_break(self) -> bool:
@@ -128,13 +109,13 @@ class Run(StoryChild):
         It would be very rare for multiple rendered page-breaks to occur in a single
         run, but it is possible.
         """
-        return bool(self._r.lastRenderedPageBreaks)
+        pass
 
     @property
     def font(self) -> Font:
         """The |Font| object providing access to the character formatting properties for
         this run, such as font name and size."""
-        return Font(self._element)
+        pass
 
     @property
     def italic(self) -> bool | None:
@@ -144,11 +125,8 @@ class Run(StoryChild):
         text unconditionally appears non-italic. When |None| the italic setting for this
         run is inherited from the style hierarchy.
         """
-        return self.font.italic
+        pass
 
-    @italic.setter
-    def italic(self, value: bool | None):
-        self.font.italic = value
 
     def iter_inner_content(self) -> Iterator[str | Drawing | RenderedPageBreak]:
         """Generate the content-items in this run in the order they appear.
@@ -165,25 +143,14 @@ class Run(StoryChild):
         `str`. Rendered page-break and drawing elements are generated individually. Any
         other elements are ignored.
         """
-        for item in self._r.inner_content_items:
-            if isinstance(item, str):
-                yield item
-            elif isinstance(item, CT_LastRenderedPageBreak):
-                yield RenderedPageBreak(item, self)
-            elif isinstance(item, CT_Drawing):  # pyright: ignore[reportUnnecessaryIsInstance]
-                yield Drawing(item, self)
+        pass
 
     def mark_comment_range(self, last_run: Run, comment_id: int) -> None:
         """Mark the range of runs from this run to `last_run` (inclusive) as belonging to a comment.
 
         `comment_id` identfies the comment that references this range.
         """
-        # -- insert `w:commentRangeStart` with `comment_id` before this (first) run --
-        self._r.insert_comment_range_start_above(comment_id)
-
-        # -- insert `w:commentRangeEnd` and `w:commentReference` run with `comment_id` after
-        # -- `last_run`
-        last_run._r.insert_comment_range_end_and_reference_below(comment_id)
+        pass
 
     @property
     def style(self) -> CharacterStyle:
@@ -194,13 +161,8 @@ class Run(StoryChild):
         returned if the run has no directly-applied character style. Setting this
         property to |None| removes any directly-applied character style.
         """
-        style_id = self._r.style
-        return cast(CharacterStyle, self.part.get_style(style_id, WD_STYLE_TYPE.CHARACTER))
+        pass
 
-    @style.setter
-    def style(self, style_or_name: str | CharacterStyle | None):
-        style_id = self.part.get_style_id(style_or_name, WD_STYLE_TYPE.CHARACTER)
-        self._r.style = style_id
 
     @property
     def text(self) -> str:
@@ -218,11 +180,8 @@ class Run(StoryChild):
         `<w:cr/>` element. Any existing run content is replaced. Run formatting is
         preserved.
         """
-        return self._r.text
+        pass
 
-    @text.setter
-    def text(self, text: str):
-        self._r.text = text
 
     @property
     def underline(self) -> bool | WD_UNDERLINE | None:
@@ -242,11 +201,8 @@ class Run(StoryChild):
         The values from :ref:`WdUnderline` are used to specify other outline styles such
         as double, wavy, and dotted.
         """
-        return self.font.underline
+        pass
 
-    @underline.setter
-    def underline(self, value: bool | WD_UNDERLINE | None):
-        self.font.underline = value
 
 
 class _Text:

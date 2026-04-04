@@ -60,21 +60,12 @@ class BaseXmlEnum(int, enum.Enum):
             WD_PARAGRAPH_ALIGNMENT.CENTER
 
         """
-        member = next((member for member in cls if member.xml_value == xml_value), None)
-        if member is None:
-            raise ValueError(f"{cls.__name__} has no XML mapping for '{xml_value}'")
-        return member
+        pass
 
     @classmethod
     def to_xml(cls: Type[_T], value: int | _T | None) -> str | None:
         """XML value of this enum member, generally an XML attribute value."""
-        # -- presence of multi-arg `__new__()` method fools type-checker, but getting a
-        # -- member by its value using EnumCls(val) works as usual.
-        member = cls(value)
-        xml_value = member.xml_value
-        if not xml_value:
-            raise ValueError(f"{cls.__name__}.{member.name} has no XML representation")
-        return xml_value
+        pass
 
 
 class DocsPageFormatter:
@@ -94,57 +85,31 @@ class DocsPageFormatter:
 
         This is the only API member for the class.
         """
-        tmpl = ".. _%s:\n\n%s\n\n%s\n\n----\n\n%s"
-        components = (
-            self._ms_name,
-            self._page_title,
-            self._intro_text,
-            self._member_defs,
-        )
-        return tmpl % components
+        pass
 
     @property
     def _intro_text(self):
         """Docstring of the enumeration, formatted for documentation page."""
-        try:
-            cls_docstring = self._clsdict["__doc__"]
-        except KeyError:
-            cls_docstring = ""
-
-        if cls_docstring is None:
-            return ""
-
-        return textwrap.dedent(cls_docstring).strip()
+        pass
 
     def _member_def(self, member: BaseEnum | BaseXmlEnum):
         """Return an individual member definition formatted as an RST glossary entry,
         wrapped to fit within 78 columns."""
-        assert member.__doc__ is not None
-        member_docstring = textwrap.dedent(member.__doc__).strip()
-        member_docstring = textwrap.fill(
-            member_docstring,
-            width=78,
-            initial_indent=" " * 4,
-            subsequent_indent=" " * 4,
-        )
-        return "%s\n%s\n" % (member.name, member_docstring)
+        pass
 
     @property
     def _member_defs(self):
         """A single string containing the aggregated member definitions section of the
         documentation page."""
-        members = self._clsdict["__members__"]
-        member_defs = [self._member_def(member) for member in members if member.name is not None]
-        return "\n".join(member_defs)
+        pass
 
     @property
     def _ms_name(self):
         """The Microsoft API name for this enumeration."""
-        return self._clsdict["__ms_name__"]
+        pass
 
     @property
     def _page_title(self):
         """The title for the documentation page, formatted as code (surrounded in
         double-backtics) and underlined with '=' characters."""
-        title_underscore = "=" * (len(self._clsname) + 4)
-        return "``%s``\n%s" % (self._clsname, title_underscore)
+        pass

@@ -38,32 +38,11 @@ class CT_Comments(BaseOxmlElement):
         reference but no text. Content is added by adding runs to this first paragraph and by
         adding additional paragraphs as needed.
         """
-        next_id = self._next_available_comment_id()
-        comment = cast(
-            CT_Comment,
-            parse_xml(
-                f'<w:comment {nsdecls("w")} w:id="{next_id}" w:author="">'
-                f"  <w:p>"
-                f"    <w:pPr>"
-                f'      <w:pStyle w:val="CommentText"/>'
-                f"    </w:pPr>"
-                f"    <w:r>"
-                f"      <w:rPr>"
-                f'        <w:rStyle w:val="CommentReference"/>'
-                f"      </w:rPr>"
-                f"      <w:annotationRef/>"
-                f"    </w:r>"
-                f"  </w:p>"
-                f"</w:comment>"
-            ),
-        )
-        self.append(comment)
-        return comment
+        pass
 
     def get_comment_by_id(self, comment_id: int) -> CT_Comment | None:
         """Return the `w:comment` element identified by `comment_id`, or |None| if not found."""
-        comment_elms = self.xpath(f"(./w:comment[@w:id='{comment_id}'])[1]")
-        return comment_elms[0] if comment_elms else None
+        pass
 
     def _next_available_comment_id(self) -> int:
         """The next available comment id.
@@ -73,19 +52,7 @@ class CT_Comments(BaseOxmlElement):
         fit in a 32-bit signed integer, we take a more deliberate approach to use the first
         ununsed integer starting from 0.
         """
-        used_ids = [int(x) for x in self.xpath("./w:comment/@w:id")]
-
-        next_id = max(used_ids, default=-1) + 1
-
-        if next_id <= 2**31 - 1:
-            return next_id
-
-        # -- fall-back to enumerating all used ids to find the first unused one --
-        for expected, actual in enumerate(sorted(used_ids)):
-            if expected != actual:
-                return expected
-
-        return len(used_ids)
+        pass
 
 
 class CT_Comment(BaseOxmlElement):
@@ -121,4 +88,4 @@ class CT_Comment(BaseOxmlElement):
     @property
     def inner_content_elements(self) -> list[CT_P | CT_Tbl]:
         """Generate all `w:p` and `w:tbl` elements in this comment."""
-        return self.xpath("./w:p | ./w:tbl")
+        pass

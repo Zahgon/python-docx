@@ -16,18 +16,7 @@ from docx.oxml.xmlchemy import (
 def styleId_from_name(name):
     """Return the style id corresponding to `name`, taking into account special-case
     names such as 'Heading 1'."""
-    return {
-        "caption": "Caption",
-        "heading 1": "Heading1",
-        "heading 2": "Heading2",
-        "heading 3": "Heading3",
-        "heading 4": "Heading4",
-        "heading 5": "Heading5",
-        "heading 6": "Heading6",
-        "heading 7": "Heading7",
-        "heading 8": "Heading8",
-        "heading 9": "Heading9",
-    }.get(name, name.replace(" ", ""))
+    pass
 
 
 class CT_LatentStyles(BaseOxmlElement):
@@ -47,21 +36,15 @@ class CT_LatentStyles(BaseOxmlElement):
     def bool_prop(self, attr_name):
         """Return the boolean value of the attribute having `attr_name`, or |False| if
         not present."""
-        value = getattr(self, attr_name)
-        if value is None:
-            return False
-        return value
+        pass
 
     def get_by_name(self, name):
         """Return the `w:lsdException` child having `name`, or |None| if not found."""
-        found = self.xpath('w:lsdException[@w:name="%s"]' % name)
-        if not found:
-            return None
-        return found[0]
+        pass
 
     def set_bool_prop(self, attr_name, value):
         """Set the on/off attribute having `attr_name` to `value`."""
-        setattr(self, attr_name, bool(value))
+        pass
 
 
 class CT_LsdException(BaseOxmlElement):
@@ -77,16 +60,16 @@ class CT_LsdException(BaseOxmlElement):
 
     def delete(self):
         """Remove this `w:lsdException` element from the XML document."""
-        self.getparent().remove(self)
+        pass
 
     def on_off_prop(self, attr_name):
         """Return the boolean value of the attribute having `attr_name`, or |None| if
         not present."""
-        return getattr(self, attr_name)
+        pass
 
     def set_on_off_prop(self, attr_name, value):
         """Set the on/off attribute having `attr_name` to `value`."""
-        setattr(self, attr_name, value)
+        pass
 
 
 class CT_Style(BaseOxmlElement):
@@ -140,133 +123,60 @@ class CT_Style(BaseOxmlElement):
     @property
     def basedOn_val(self):
         """Value of `w:basedOn/@w:val` or |None| if not present."""
-        basedOn = self.basedOn
-        if basedOn is None:
-            return None
-        return basedOn.val
+        pass
 
-    @basedOn_val.setter
-    def basedOn_val(self, value):
-        if value is None:
-            self._remove_basedOn()
-        else:
-            self.get_or_add_basedOn().val = value
 
     @property
     def base_style(self):
         """Sibling CT_Style element this style is based on or |None| if no base style or
         base style not found."""
-        basedOn = self.basedOn
-        if basedOn is None:
-            return None
-        styles = self.getparent()
-        base_style = styles.get_by_id(basedOn.val)
-        if base_style is None:
-            return None
-        return base_style
+        pass
 
     def delete(self):
         """Remove this `w:style` element from its parent `w:styles` element."""
-        self.getparent().remove(self)
+        pass
 
     @property
     def locked_val(self):
         """Value of `w:locked/@w:val` or |False| if not present."""
-        locked = self.locked
-        if locked is None:
-            return False
-        return locked.val
+        pass
 
-    @locked_val.setter
-    def locked_val(self, value):
-        self._remove_locked()
-        if bool(value) is True:
-            locked = self._add_locked()
-            locked.val = value
 
     @property
     def name_val(self):
         """Value of ``<w:name>`` child or |None| if not present."""
-        name = self.name
-        if name is None:
-            return None
-        return name.val
+        pass
 
-    @name_val.setter
-    def name_val(self, value):
-        self._remove_name()
-        if value is not None:
-            name = self._add_name()
-            name.val = value
 
     @property
     def next_style(self):
         """Sibling CT_Style element identified by the value of `w:name/@w:val` or |None|
         if no value is present or no style with that style id is found."""
-        next = self.next
-        if next is None:
-            return None
-        styles = self.getparent()
-        return styles.get_by_id(next.val)  # None if not found
+        pass
 
     @property
     def qFormat_val(self):
         """Value of `w:qFormat/@w:val` or |False| if not present."""
-        qFormat = self.qFormat
-        if qFormat is None:
-            return False
-        return qFormat.val
+        pass
 
-    @qFormat_val.setter
-    def qFormat_val(self, value):
-        self._remove_qFormat()
-        if bool(value):
-            self._add_qFormat()
 
     @property
     def semiHidden_val(self):
         """Value of ``<w:semiHidden>`` child or |False| if not present."""
-        semiHidden = self.semiHidden
-        if semiHidden is None:
-            return False
-        return semiHidden.val
+        pass
 
-    @semiHidden_val.setter
-    def semiHidden_val(self, value):
-        self._remove_semiHidden()
-        if bool(value) is True:
-            semiHidden = self._add_semiHidden()
-            semiHidden.val = value
 
     @property
     def uiPriority_val(self):
         """Value of ``<w:uiPriority>`` child or |None| if not present."""
-        uiPriority = self.uiPriority
-        if uiPriority is None:
-            return None
-        return uiPriority.val
+        pass
 
-    @uiPriority_val.setter
-    def uiPriority_val(self, value):
-        self._remove_uiPriority()
-        if value is not None:
-            uiPriority = self._add_uiPriority()
-            uiPriority.val = value
 
     @property
     def unhideWhenUsed_val(self):
         """Value of `w:unhideWhenUsed/@w:val` or |False| if not present."""
-        unhideWhenUsed = self.unhideWhenUsed
-        if unhideWhenUsed is None:
-            return False
-        return unhideWhenUsed.val
+        pass
 
-    @unhideWhenUsed_val.setter
-    def unhideWhenUsed_val(self, value):
-        self._remove_unhideWhenUsed()
-        if bool(value) is True:
-            unhideWhenUsed = self._add_unhideWhenUsed()
-            unhideWhenUsed.val = value
 
 
 class CT_Styles(BaseOxmlElement):
@@ -282,39 +192,26 @@ class CT_Styles(BaseOxmlElement):
 
         `w:style/@customStyle` is set based on the value of `builtin`.
         """
-        style = self.add_style()
-        style.type = style_type
-        style.customStyle = None if builtin else True
-        style.styleId = styleId_from_name(name)
-        style.name_val = name
-        return style
+        pass
 
     def default_for(self, style_type):
         """Return `w:style[@w:type="*{style_type}*][-1]` or |None| if not found."""
-        default_styles_for_type = [
-            s for s in self._iter_styles() if s.type == style_type and s.default
-        ]
-        if not default_styles_for_type:
-            return None
-        # spec calls for last default in document order
-        return default_styles_for_type[-1]
+        pass
 
     def get_by_id(self, styleId: str) -> CT_Style | None:
         """`w:style` child where @styleId = `styleId`.
 
         |None| if not found.
         """
-        xpath = f'w:style[@w:styleId="{styleId}"]'
-        return next(iter(self.xpath(xpath)), None)
+        pass
 
     def get_by_name(self, name: str) -> CT_Style | None:
         """`w:style` child with `w:name` grandchild having value `name`.
 
         |None| if not found.
         """
-        xpath = 'w:style[w:name/@w:val="%s"]' % name
-        return next(iter(self.xpath(xpath)), None)
+        pass
 
     def _iter_styles(self):
         """Generate each of the `w:style` child elements in document order."""
-        return (style for style in self.xpath("w:style"))
+        pass

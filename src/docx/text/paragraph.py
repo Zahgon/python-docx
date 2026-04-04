@@ -35,13 +35,7 @@ class Paragraph(StoryChild):
         carriage return (``\\r``) characters, each of which is converted to a line
         break. When `text` is `None`, the new run is empty.
         """
-        r = self._p.add_r()
-        run = Run(r, self)
-        if text:
-            run.text = text
-        if style:
-            run.style = style
-        return run
+        pass
 
     @property
     def alignment(self) -> WD_PARAGRAPH_ALIGNMENT | None:
@@ -52,29 +46,25 @@ class Paragraph(StoryChild):
         value and will inherit its alignment value from its style hierarchy. Assigning
         |None| to this property removes any directly-applied alignment value.
         """
-        return self._p.alignment
+        pass
 
-    @alignment.setter
-    def alignment(self, value: WD_PARAGRAPH_ALIGNMENT):
-        self._p.alignment = value
 
     def clear(self):
         """Return this same paragraph after removing all its content.
 
         Paragraph-level formatting, such as style, is preserved.
         """
-        self._p.clear_content()
-        return self
+        pass
 
     @property
     def contains_page_break(self) -> bool:
         """`True` when one or more rendered page-breaks occur in this paragraph."""
-        return bool(self._p.lastRenderedPageBreaks)
+        pass
 
     @property
     def hyperlinks(self) -> List[Hyperlink]:
         """A |Hyperlink| instance for each hyperlink in this paragraph."""
-        return [Hyperlink(hyperlink, self) for hyperlink in self._p.hyperlink_lst]
+        pass
 
     def insert_paragraph_before(
         self, text: str | None = None, style: str | ParagraphStyle | None = None
@@ -84,12 +74,7 @@ class Paragraph(StoryChild):
         If `text` is supplied, the new paragraph contains that text in a single run. If
         `style` is provided, that style is assigned to the new paragraph.
         """
-        paragraph = self._insert_paragraph_before()
-        if text:
-            paragraph.add_run(text)
-        if style is not None:
-            paragraph.style = style
-        return paragraph
+        pass
 
     def iter_inner_content(self) -> Iterator[Run | Hyperlink]:
         """Generate the runs and hyperlinks in this paragraph, in the order they appear.
@@ -99,18 +84,13 @@ class Paragraph(StoryChild):
         precise position of the hyperlink within the paragraph text is important. Note
         that a hyperlink itself contains runs.
         """
-        for r_or_hlink in self._p.inner_content_elements:
-            yield (
-                Run(r_or_hlink, self)
-                if isinstance(r_or_hlink, CT_R)
-                else Hyperlink(r_or_hlink, self)
-            )
+        pass
 
     @property
     def paragraph_format(self):
         """The |ParagraphFormat| object providing access to the formatting properties
         for this paragraph, such as line spacing and indentation."""
-        return ParagraphFormat(self._element)
+        pass
 
     @property
     def rendered_page_breaks(self) -> List[RenderedPageBreak]:
@@ -119,13 +99,13 @@ class Paragraph(StoryChild):
         Most often an empty list, sometimes contains one page-break, but can contain
         more than one is rare or contrived cases.
         """
-        return [RenderedPageBreak(lrpb, self) for lrpb in self._p.lastRenderedPageBreaks]
+        pass
 
     @property
     def runs(self) -> List[Run]:
         """Sequence of |Run| instances corresponding to the <w:r> elements in this
         paragraph."""
-        return [Run(r, self) for r in self._p.r_lst]
+        pass
 
     @property
     def style(self) -> ParagraphStyle | None:
@@ -137,14 +117,8 @@ class Paragraph(StoryChild):
         of a paragraph style object. Assigning |None| removes any applied style, making
         its effective value the default paragraph style for the document.
         """
-        style_id = self._p.style
-        style = self.part.get_style(style_id, WD_STYLE_TYPE.PARAGRAPH)
-        return cast(ParagraphStyle, style)
+        pass
 
-    @style.setter
-    def style(self, style_or_name: str | ParagraphStyle | None):
-        style_id = self.part.get_style_id(style_or_name, WD_STYLE_TYPE.PARAGRAPH)
-        self._p.style = style_id
 
     @property
     def text(self) -> str:
@@ -160,14 +134,9 @@ class Paragraph(StoryChild):
         character is mapped to a line break. Paragraph-level formatting, such as style,
         is preserved. All run-level formatting, such as bold or italic, is removed.
         """
-        return self._p.text
+        pass
 
-    @text.setter
-    def text(self, text: str | None):
-        self.clear()
-        self.add_run(text)
 
     def _insert_paragraph_before(self):
         """Return a newly created paragraph, inserted directly before this paragraph."""
-        p = self._p.add_p_before()
-        return Paragraph(p, self._parent)
+        pass

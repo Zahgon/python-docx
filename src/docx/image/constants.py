@@ -92,9 +92,6 @@ class JPEG_MARKER_CODE:
         b"\xee": "APP14",
     }
 
-    @classmethod
-    def is_standalone(cls, marker_code):
-        return marker_code in cls.STANDALONE_MARKERS
 
 
 class MIME_TYPE:

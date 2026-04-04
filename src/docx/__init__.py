@@ -34,10 +34,6 @@ from docx.parts.settings import SettingsPart
 from docx.parts.styles import StylesPart
 
 
-def part_class_selector(content_type: str, reltype: str) -> Type[Part] | None:
-    if reltype == RT.IMAGE:
-        return ImagePart
-    return None
 
 
 PartFactory.part_class_selector = part_class_selector

@@ -31,10 +31,10 @@ class BabelFish:
     def ui2internal(cls, ui_style_name: str) -> str:
         """Return the internal style name corresponding to `ui_style_name`, such as
         'heading 1' for 'Heading 1'."""
-        return cls.internal_style_names.get(ui_style_name, ui_style_name)
+        pass
 
     @classmethod
     def internal2ui(cls, internal_style_name: str) -> str:
         """Return the user interface style name corresponding to `internal_style_name`,
         such as 'Heading 1' for 'heading 1'."""
-        return cls.ui_style_names.get(internal_style_name, internal_style_name)
+        pass

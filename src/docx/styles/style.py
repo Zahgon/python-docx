@@ -14,14 +14,7 @@ from docx.text.parfmt import ParagraphFormat
 
 def StyleFactory(style_elm: CT_Style) -> BaseStyle:
     """Return `Style` object of appropriate |BaseStyle| subclass for `style_elm`."""
-    style_cls: Type[BaseStyle] = {
-        WD_STYLE_TYPE.PARAGRAPH: ParagraphStyle,
-        WD_STYLE_TYPE.CHARACTER: CharacterStyle,
-        WD_STYLE_TYPE.TABLE: _TableStyle,
-        WD_STYLE_TYPE.LIST: _NumberingStyle,
-    }[style_elm.type]
-
-    return style_cls(style_elm)
+    pass
 
 
 class BaseStyle(ElementProxy):
@@ -44,7 +37,7 @@ class BaseStyle(ElementProxy):
         `customStyle` attribute in the XML, not on specific knowledge of which styles
         are built into Word.
         """
-        return not self._element.customStyle
+        pass
 
     def delete(self):
         """Remove this style definition from the document.
@@ -53,8 +46,7 @@ class BaseStyle(ElementProxy):
         document content. Content items having the deleted style will be rendered using
         the default style, as is any content with a style not defined in the document.
         """
-        self._element.delete()
-        self._element = None
+        pass
 
     @property
     def hidden(self):
@@ -64,11 +56,8 @@ class BaseStyle(ElementProxy):
         |False| otherwise. In order to be shown in the style gallery, this value must be
         |False| and :attr:`.quick_style` must be |True|.
         """
-        return self._element.semiHidden_val
+        pass
 
-    @hidden.setter
-    def hidden(self, value):
-        self._element.semiHidden_val = value
 
     @property
     def locked(self):
@@ -79,23 +68,14 @@ class BaseStyle(ElementProxy):
         behavior is only active when formatting protection is turned on for the document
         (via the Developer menu).
         """
-        return self._element.locked_val
+        pass
 
-    @locked.setter
-    def locked(self, value):
-        self._element.locked_val = value
 
     @property
     def name(self):
         """The UI name of this style."""
-        name = self._element.name_val
-        if name is None:
-            return None
-        return BabelFish.internal2ui(name)
+        pass
 
-    @name.setter
-    def name(self, value):
-        self._element.name_val = value
 
     @property
     def priority(self):
@@ -105,11 +85,8 @@ class BaseStyle(ElementProxy):
         0. Style name is used as a secondary sort key to resolve ordering of styles
         having the same priority value.
         """
-        return self._element.uiPriority_val
+        pass
 
-    @priority.setter
-    def priority(self, value):
-        self._element.uiPriority_val = value
 
     @property
     def quick_style(self):
@@ -118,11 +95,8 @@ class BaseStyle(ElementProxy):
 
         Read/write Boolean.
         """
-        return self._element.qFormat_val
+        pass
 
-    @quick_style.setter
-    def quick_style(self, value):
-        self._element.qFormat_val = value
 
     @property
     def style_id(self) -> str:
@@ -131,20 +105,14 @@ class BaseStyle(ElementProxy):
         This value is subject to rewriting by Word and should generally not be changed
         unless you are familiar with the internals involved.
         """
-        return self._style_elm.styleId
+        pass
 
-    @style_id.setter
-    def style_id(self, value):
-        self._element.styleId = value
 
     @property
     def type(self):
         """Member of :ref:`WdStyleType` corresponding to the type of this style, e.g.
         ``WD_STYLE_TYPE.PARAGRAPH``."""
-        type = self._style_elm.type
-        if type is None:
-            return WD_STYLE_TYPE.PARAGRAPH
-        return type
+        pass
 
     @property
     def unhide_when_used(self):
@@ -154,11 +122,8 @@ class BaseStyle(ElementProxy):
         False otherwise. Note that |docx| does not automatically unhide a style having
         |True| for this attribute when it is applied to content.
         """
-        return self._element.unhideWhenUsed_val
+        pass
 
-    @unhide_when_used.setter
-    def unhide_when_used(self, value):
-        self._element.unhideWhenUsed_val = value
 
 
 class CharacterStyle(BaseStyle):
@@ -172,21 +137,14 @@ class CharacterStyle(BaseStyle):
     def base_style(self):
         """Style object this style inherits from or |None| if this style is not based on
         another style."""
-        base_style = self._element.base_style
-        if base_style is None:
-            return None
-        return StyleFactory(base_style)
+        pass
 
-    @base_style.setter
-    def base_style(self, style):
-        style_id = style.style_id if style is not None else None
-        self._element.basedOn_val = style_id
 
     @property
     def font(self):
         """The |Font| object providing access to the character formatting properties for
         this style, such as font name and size."""
-        return Font(self._element)
+        pass
 
 
 # -- just in case someone uses the old name in an extension function --
@@ -211,25 +169,14 @@ class ParagraphStyle(CharacterStyle):
         Returns self if no next paragraph style is defined. Assigning |None| or `self`
         removes the setting such that new paragraphs are created using this same style.
         """
-        next_style_elm = self._element.next_style
-        if next_style_elm is None:
-            return self
-        if next_style_elm.type != WD_STYLE_TYPE.PARAGRAPH:
-            return self
-        return StyleFactory(next_style_elm)
+        pass
 
-    @next_paragraph_style.setter
-    def next_paragraph_style(self, style):
-        if style is None or style.style_id == self.style_id:
-            self._element._remove_next()
-        else:
-            self._element.get_or_add_next().val = style.style_id
 
     @property
     def paragraph_format(self):
         """The |ParagraphFormat| object providing access to the paragraph formatting
         properties for this style such as indentation."""
-        return ParagraphFormat(self._element)
+        pass
 
 
 # -- just in case someone uses the old name in an extension function --

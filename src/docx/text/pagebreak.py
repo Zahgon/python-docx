@@ -64,12 +64,7 @@ class RenderedPageBreak(Parented):
 
         Contains the entire hyperlink when this break occurs within a hyperlink.
         """
-        if self._lastRenderedPageBreak.precedes_all_content:
-            return None
-
-        from docx.text.paragraph import Paragraph
-
-        return Paragraph(self._lastRenderedPageBreak.preceding_fragment_p, self._parent)
+        pass
 
     @property
     def following_paragraph_fragment(self) -> Paragraph | None:
@@ -96,9 +91,4 @@ class RenderedPageBreak(Parented):
 
         Contains no portion of the hyperlink when this break occurs within a hyperlink.
         """
-        if self._lastRenderedPageBreak.follows_all_content:
-            return None
-
-        from docx.text.paragraph import Paragraph
-
-        return Paragraph(self._lastRenderedPageBreak.following_fragment_p, self._parent)
+        pass

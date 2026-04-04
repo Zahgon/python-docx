@@ -31,32 +31,24 @@ class PackageWriter:
     def write(pkg_file, pkg_rels, parts):
         """Write a physical package (.pptx file) to `pkg_file` containing `pkg_rels` and
         `parts` and a content types stream based on the content types of the parts."""
-        phys_writer = PhysPkgWriter(pkg_file)
-        PackageWriter._write_content_types_stream(phys_writer, parts)
-        PackageWriter._write_pkg_rels(phys_writer, pkg_rels)
-        PackageWriter._write_parts(phys_writer, parts)
-        phys_writer.close()
+        pass
 
     @staticmethod
     def _write_content_types_stream(phys_writer, parts):
         """Write ``[Content_Types].xml`` part to the physical package with an
         appropriate content type lookup target for each part in `parts`."""
-        cti = _ContentTypesItem.from_parts(parts)
-        phys_writer.write(CONTENT_TYPES_URI, cti.blob)
+        pass
 
     @staticmethod
     def _write_parts(phys_writer: PhysPkgWriter, parts: Iterable[Part]):
         """Write the blob of each part in `parts` to the package, along with a rels item
         for its relationships if and only if it has any."""
-        for part in parts:
-            phys_writer.write(part.partname, part.blob)
-            if len(part.rels):
-                phys_writer.write(part.partname.rels_uri, part.rels.xml)
+        pass
 
     @staticmethod
     def _write_pkg_rels(phys_writer, pkg_rels):
         """Write the XML rels item for `pkg_rels` ('/_rels/.rels') to the package."""
-        phys_writer.write(PACKAGE_URI.rels_uri, pkg_rels.xml)
+        pass
 
 
 class _ContentTypesItem:
@@ -75,28 +67,19 @@ class _ContentTypesItem:
     def blob(self):
         """Return XML form of this content types item, suitable for storage as
         ``[Content_Types].xml`` in an OPC package."""
-        return serialize_part_xml(self._element)
+        pass
 
     @classmethod
     def from_parts(cls, parts):
         """Return content types XML mapping each part in `parts` to the appropriate
         content type and suitable for storage as ``[Content_Types].xml`` in an OPC
         package."""
-        cti = cls()
-        cti._defaults["rels"] = CT.OPC_RELATIONSHIPS
-        cti._defaults["xml"] = CT.XML
-        for part in parts:
-            cti._add_content_type(part.partname, part.content_type)
-        return cti
+        pass
 
     def _add_content_type(self, partname, content_type):
         """Add a content type for the part with `partname` and `content_type`, using a
         default or override as appropriate."""
-        ext = partname.ext
-        if (ext.lower(), content_type) in default_content_types:
-            self._defaults[ext] = content_type
-        else:
-            self._overrides[partname] = content_type
+        pass
 
     @property
     def _element(self):
@@ -107,9 +90,4 @@ class _ContentTypesItem:
         testing and readability Default elements are sorted by extension and Override
         elements are sorted by partname.
         """
-        _types_elm = CT_Types.new()
-        for ext in sorted(self._defaults.keys()):
-            _types_elm.add_default(ext, self._defaults[ext])
-        for partname in sorted(self._overrides.keys()):
-            _types_elm.add_override(partname, self._overrides[partname])
-        return _types_elm
+        pass

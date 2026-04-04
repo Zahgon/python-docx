@@ -148,7 +148,7 @@ class CT_RPr(BaseOxmlElement):
 
     def _new_color(self):
         """Override metaclass method to set `w:color/@val` to RGB black on create."""
-        return parse_xml('<w:color %s w:val="000000"/>' % nsdecls("w"))
+        pass
 
     @property
     def highlight_val(self) -> WD_COLOR_INDEX | None:
@@ -156,18 +156,8 @@ class CT_RPr(BaseOxmlElement):
 
         Specifies font's highlight color, or `None` if the text is not highlighted.
         """
-        highlight = self.highlight
-        if highlight is None:
-            return None
-        return highlight.val
+        pass
 
-    @highlight_val.setter
-    def highlight_val(self, value: WD_COLOR_INDEX | None) -> None:
-        if value is None:
-            self._remove_highlight()
-            return
-        highlight = self.get_or_add_highlight()
-        highlight.val = value
 
     @property
     def rFonts_ascii(self) -> str | None:
@@ -177,41 +167,19 @@ class CT_RPr(BaseOxmlElement):
         special-case typeface names; this method handles the case where just the common
         name is required.
         """
-        rFonts = self.rFonts
-        if rFonts is None:
-            return None
-        return rFonts.ascii
+        pass
 
-    @rFonts_ascii.setter
-    def rFonts_ascii(self, value: str | None) -> None:
-        if value is None:
-            self._remove_rFonts()
-            return
-        rFonts = self.get_or_add_rFonts()
-        rFonts.ascii = value
 
     @property
     def rFonts_hAnsi(self) -> str | None:
         """The value of `w:rFonts/@w:hAnsi` or |None| if not present."""
-        rFonts = self.rFonts
-        if rFonts is None:
-            return None
-        return rFonts.hAnsi
+        pass
 
-    @rFonts_hAnsi.setter
-    def rFonts_hAnsi(self, value: str | None):
-        if value is None and self.rFonts is None:
-            return
-        rFonts = self.get_or_add_rFonts()
-        rFonts.hAnsi = value
 
     @property
     def style(self) -> str | None:
         """String in `./w:rStyle/@val`, or None if `w:rStyle` is not present."""
-        rStyle = self.rStyle
-        if rStyle is None:
-            return None
-        return rStyle.val
+        pass
 
     @style.setter
     def style(self, style: str | None) -> None:
@@ -219,12 +187,7 @@ class CT_RPr(BaseOxmlElement):
 
         If `style` is |None|, remove `w:rStyle` element if present.
         """
-        if style is None:
-            self._remove_rStyle()
-        elif self.rStyle is None:
-            self._add_rStyle(val=style)
-        else:
-            self.rStyle.val = style
+        pass
 
     @property
     def subscript(self) -> bool | None:
@@ -233,20 +196,8 @@ class CT_RPr(BaseOxmlElement):
         |False| if `w:vertAlign/@w:val` contains any other value. |None| if
         `w:vertAlign` is not present.
         """
-        vertAlign = self.vertAlign
-        if vertAlign is None:
-            return None
-        return vertAlign.val == ST_VerticalAlignRun.SUBSCRIPT
+        pass
 
-    @subscript.setter
-    def subscript(self, value: bool | None) -> None:
-        if value is None:
-            self._remove_vertAlign()
-        elif bool(value) is True:
-            self.get_or_add_vertAlign().val = ST_VerticalAlignRun.SUBSCRIPT
-        # -- assert bool(value) is False --
-        elif self.vertAlign is not None and self.vertAlign.val == ST_VerticalAlignRun.SUBSCRIPT:
-            self._remove_vertAlign()
 
     @property
     def superscript(self) -> bool | None:
@@ -255,36 +206,14 @@ class CT_RPr(BaseOxmlElement):
         |False| if `w:vertAlign/@w:val` contains any other value. |None| if
         `w:vertAlign` is not present.
         """
-        vertAlign = self.vertAlign
-        if vertAlign is None:
-            return None
-        return vertAlign.val == ST_VerticalAlignRun.SUPERSCRIPT
+        pass
 
-    @superscript.setter
-    def superscript(self, value: bool | None):
-        if value is None:
-            self._remove_vertAlign()
-        elif bool(value) is True:
-            self.get_or_add_vertAlign().val = ST_VerticalAlignRun.SUPERSCRIPT
-        # -- assert bool(value) is False --
-        elif self.vertAlign is not None and self.vertAlign.val == ST_VerticalAlignRun.SUPERSCRIPT:
-            self._remove_vertAlign()
 
     @property
     def sz_val(self) -> Length | None:
         """The value of `w:sz/@w:val` or |None| if not present."""
-        sz = self.sz
-        if sz is None:
-            return None
-        return sz.val
+        pass
 
-    @sz_val.setter
-    def sz_val(self, value: Length | None):
-        if value is None:
-            self._remove_sz()
-            return
-        sz = self.get_or_add_sz()
-        sz.val = value
 
     @property
     def u_val(self) -> WD_UNDERLINE | None:
@@ -293,30 +222,13 @@ class CT_RPr(BaseOxmlElement):
         Values `WD_UNDERLINE.SINGLE` and `WD_UNDERLINE.NONE` are mapped to `True` and
         `False` respectively.
         """
-        u = self.u
-        if u is None:
-            return None
-        return u.val
+        pass
 
-    @u_val.setter
-    def u_val(self, value: WD_UNDERLINE | None):
-        self._remove_u()
-        if value is not None:
-            self._add_u().val = value
 
     def _get_bool_val(self, name: str) -> bool | None:
         """Value of boolean child with `name`, e.g. "w:b", "w:i", and "w:smallCaps"."""
-        element = getattr(self, name)
-        if element is None:
-            return None
-        return element.val
+        pass
 
-    def _set_bool_val(self, name: str, value: bool | None):
-        if value is None:
-            getattr(self, "_remove_%s" % name)()
-            return
-        element = getattr(self, "get_or_add_%s" % name)()
-        element.val = value
 
 
 class CT_Underline(BaseOxmlElement):

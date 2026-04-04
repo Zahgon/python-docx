@@ -43,10 +43,7 @@ class _DirPkgReader(PhysPkgReader):
 
     def blob_for(self, pack_uri):
         """Return contents of file corresponding to `pack_uri` in package directory."""
-        path = os.path.join(self._path, pack_uri.membername)
-        with open(path, "rb") as f:
-            blob = f.read()
-        return blob
+        pass
 
     def close(self):
         """Provides interface consistency with |ZipFileSystem|, but does nothing, a
@@ -56,16 +53,12 @@ class _DirPkgReader(PhysPkgReader):
     @property
     def content_types_xml(self):
         """Return the `[Content_Types].xml` blob from the package."""
-        return self.blob_for(CONTENT_TYPES_URI)
+        pass
 
     def rels_xml_for(self, source_uri):
         """Return rels item XML for source with `source_uri`, or None if the item has no
         rels item."""
-        try:
-            rels_xml = self.blob_for(source_uri.rels_uri)
-        except IOError:
-            rels_xml = None
-        return rels_xml
+        pass
 
 
 class _ZipPkgReader(PhysPkgReader):
@@ -80,25 +73,21 @@ class _ZipPkgReader(PhysPkgReader):
 
         Raises |ValueError| if no matching member is present in zip archive.
         """
-        return self._zipf.read(pack_uri.membername)
+        pass
 
     def close(self):
         """Close the zip archive, releasing any resources it is using."""
-        self._zipf.close()
+        pass
 
     @property
     def content_types_xml(self):
         """Return the `[Content_Types].xml` blob from the zip package."""
-        return self.blob_for(CONTENT_TYPES_URI)
+        pass
 
     def rels_xml_for(self, source_uri):
         """Return rels item XML for source with `source_uri` or None if no rels item is
         present."""
-        try:
-            rels_xml = self.blob_for(source_uri.rels_uri)
-        except KeyError:
-            rels_xml = None
-        return rels_xml
+        pass
 
 
 class _ZipPkgWriter(PhysPkgWriter):
@@ -111,9 +100,9 @@ class _ZipPkgWriter(PhysPkgWriter):
     def close(self):
         """Close the zip archive, flushing any pending physical writes and releasing any
         resources it's using."""
-        self._zipf.close()
+        pass
 
     def write(self, pack_uri, blob):
         """Write `blob` to this zip package with the membername corresponding to
         `pack_uri`."""
-        self._zipf.writestr(pack_uri.membername, blob)
+        pass

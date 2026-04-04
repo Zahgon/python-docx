@@ -95,12 +95,12 @@ class CT_Default(BaseOxmlElement):
     def content_type(self):
         """String held in the ``ContentType`` attribute of this ``<Default>``
         element."""
-        return self.get("ContentType")
+        pass
 
     @property
     def extension(self):
         """String held in the ``Extension`` attribute of this ``<Default>`` element."""
-        return self.get("Extension")
+        pass
 
     @staticmethod
     def new(ext: str, content_type: str):
@@ -120,7 +120,7 @@ class CT_Override(BaseOxmlElement):
     def content_type(self):
         """String held in the ``ContentType`` attribute of this ``<Override>``
         element."""
-        return self.get("ContentType")
+        pass
 
     @staticmethod
     def new(partname, content_type):
@@ -134,7 +134,7 @@ class CT_Override(BaseOxmlElement):
     @property
     def partname(self):
         """String held in the ``PartName`` attribute of this ``<Override>`` element."""
-        return self.get("PartName")
+        pass
 
 
 class CT_Relationship(BaseOxmlElement):
@@ -155,18 +155,18 @@ class CT_Relationship(BaseOxmlElement):
     @property
     def rId(self):
         """String held in the ``Id`` attribute of this ``<Relationship>`` element."""
-        return self.get("Id")
+        pass
 
     @property
     def reltype(self):
         """String held in the ``Type`` attribute of this ``<Relationship>`` element."""
-        return self.get("Type")
+        pass
 
     @property
     def target_ref(self):
         """String held in the ``Target`` attribute of this ``<Relationship>``
         element."""
-        return self.get("Target")
+        pass
 
     @property
     def target_mode(self):
@@ -175,7 +175,7 @@ class CT_Relationship(BaseOxmlElement):
 
         Defaults to ``Internal``.
         """
-        return self.get("TargetMode", RTM.INTERNAL)
+        pass
 
 
 class CT_Relationships(BaseOxmlElement):
@@ -197,7 +197,7 @@ class CT_Relationships(BaseOxmlElement):
     @property
     def Relationship_lst(self):
         """Return a list containing all the ``<Relationship>`` child elements."""
-        return self.findall(qn("pr:Relationship"))
+        pass
 
     @property
     def xml(self):
@@ -212,18 +212,13 @@ class CT_Types(BaseOxmlElement):
 
     def add_default(self, ext, content_type):
         """Add a child ``<Default>`` element with attributes set to parameter values."""
-        default = CT_Default.new(ext, content_type)
-        self.append(default)
+        pass
 
     def add_override(self, partname, content_type):
         """Add a child ``<Override>`` element with attributes set to parameter
         values."""
-        override = CT_Override.new(partname, content_type)
-        self.append(override)
+        pass
 
-    @property
-    def defaults(self):
-        return self.findall(qn("ct:Default"))
 
     @staticmethod
     def new():
@@ -232,9 +227,6 @@ class CT_Types(BaseOxmlElement):
         types = parse_xml(xml)
         return types
 
-    @property
-    def overrides(self):
-        return self.findall(qn("ct:Override"))
 
 
 ct_namespace = element_class_lookup.get_namespace(nsmap["ct"])

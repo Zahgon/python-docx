@@ -28,10 +28,7 @@ class SettingsPart(XmlPart):
     @classmethod
     def default(cls, package: Package):
         """Return a newly created settings part, containing a default `w:settings` element tree."""
-        partname = PackURI("/word/settings.xml")
-        content_type = CT.WML_SETTINGS
-        element = cast("CT_Settings", parse_xml(cls._default_settings_xml()))
-        return cls(partname, content_type, element, package)
+        pass
 
     @property
     def settings(self) -> Settings:
@@ -39,12 +36,9 @@ class SettingsPart(XmlPart):
 
         Contains the document-level settings for this document.
         """
-        return Settings(self._settings)
+        pass
 
     @classmethod
     def _default_settings_xml(cls):
         """Return a bytestream containing XML for a default settings part."""
-        path = os.path.join(os.path.split(__file__)[0], "..", "templates", "default-settings.xml")
-        with open(path, "rb") as f:
-            xml_bytes = f.read()
-        return xml_bytes
+        pass

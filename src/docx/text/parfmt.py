@@ -17,15 +17,8 @@ class ParagraphFormat(ElementProxy):
         A value of |None| indicates paragraph alignment is inherited from the style
         hierarchy.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.jc_val
+        pass
 
-    @alignment.setter
-    def alignment(self, value):
-        pPr = self._element.get_or_add_pPr()
-        pPr.jc_val = value
 
     @property
     def first_line_indent(self):
@@ -36,15 +29,8 @@ class ParagraphFormat(ElementProxy):
         a hanging indent. |None| indicates first line indentation is inherited from the
         style hierarchy.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.first_line_indent
+        pass
 
-    @first_line_indent.setter
-    def first_line_indent(self, value):
-        pPr = self._element.get_or_add_pPr()
-        pPr.first_line_indent = value
 
     @property
     def keep_together(self):
@@ -53,14 +39,8 @@ class ParagraphFormat(ElementProxy):
 
         |None| indicates its effective value is inherited from the style hierarchy.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.keepLines_val
+        pass
 
-    @keep_together.setter
-    def keep_together(self, value):
-        self._element.get_or_add_pPr().keepLines_val = value
 
     @property
     def keep_with_next(self):
@@ -71,14 +51,8 @@ class ParagraphFormat(ElementProxy):
         page as its first paragraph. |None| indicates its effective value is inherited
         from the style hierarchy.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.keepNext_val
+        pass
 
-    @keep_with_next.setter
-    def keep_with_next(self, value):
-        self._element.get_or_add_pPr().keepNext_val = value
 
     @property
     def left_indent(self):
@@ -89,15 +63,8 @@ class ParagraphFormat(ElementProxy):
         Use an |Inches| value object as a convenient way to apply indentation in units
         of inches.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.ind_left
+        pass
 
-    @left_indent.setter
-    def left_indent(self, value):
-        pPr = self._element.get_or_add_pPr()
-        pPr.ind_left = value
 
     @property
     def line_spacing(self):
@@ -111,24 +78,8 @@ class ParagraphFormat(ElementProxy):
         spacing in units of points. Assigning |None| resets line spacing to inherit from
         the style hierarchy.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return self._line_spacing(pPr.spacing_line, pPr.spacing_lineRule)
+        pass
 
-    @line_spacing.setter
-    def line_spacing(self, value):
-        pPr = self._element.get_or_add_pPr()
-        if value is None:
-            pPr.spacing_line = None
-            pPr.spacing_lineRule = None
-        elif isinstance(value, Length):
-            pPr.spacing_line = value
-            if pPr.spacing_lineRule != WD_LINE_SPACING.AT_LEAST:
-                pPr.spacing_lineRule = WD_LINE_SPACING.EXACTLY
-        else:
-            pPr.spacing_line = Emu(value * Twips(240))
-            pPr.spacing_lineRule = WD_LINE_SPACING.MULTIPLE
 
     @property
     def line_spacing_rule(self):
@@ -139,25 +90,8 @@ class ParagraphFormat(ElementProxy):
         :attr:`DOUBLE`, or :attr:`ONE_POINT_FIVE` will cause the value of
         :attr:`line_spacing` to be updated to produce the corresponding line spacing.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return self._line_spacing_rule(pPr.spacing_line, pPr.spacing_lineRule)
+        pass
 
-    @line_spacing_rule.setter
-    def line_spacing_rule(self, value):
-        pPr = self._element.get_or_add_pPr()
-        if value == WD_LINE_SPACING.SINGLE:
-            pPr.spacing_line = Twips(240)
-            pPr.spacing_lineRule = WD_LINE_SPACING.MULTIPLE
-        elif value == WD_LINE_SPACING.ONE_POINT_FIVE:
-            pPr.spacing_line = Twips(360)
-            pPr.spacing_lineRule = WD_LINE_SPACING.MULTIPLE
-        elif value == WD_LINE_SPACING.DOUBLE:
-            pPr.spacing_line = Twips(480)
-            pPr.spacing_lineRule = WD_LINE_SPACING.MULTIPLE
-        else:
-            pPr.spacing_lineRule = value
 
     @property
     def page_break_before(self):
@@ -166,14 +100,8 @@ class ParagraphFormat(ElementProxy):
 
         |None| indicates its effective value is inherited from the style hierarchy.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.pageBreakBefore_val
+        pass
 
-    @page_break_before.setter
-    def page_break_before(self, value):
-        self._element.get_or_add_pPr().pageBreakBefore_val = value
 
     @property
     def right_indent(self):
@@ -184,15 +112,8 @@ class ParagraphFormat(ElementProxy):
         Use a |Cm| value object as a convenient way to apply indentation in units of
         centimeters.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.ind_right
+        pass
 
-    @right_indent.setter
-    def right_indent(self, value):
-        pPr = self._element.get_or_add_pPr()
-        pPr.ind_right = value
 
     @property
     def space_after(self):
@@ -203,14 +124,8 @@ class ParagraphFormat(ElementProxy):
         objects provide convenience properties, such as :attr:`~.Length.pt` and
         :attr:`~.Length.inches`, that allow easy conversion to various length units.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.spacing_after
+        pass
 
-    @space_after.setter
-    def space_after(self, value):
-        self._element.get_or_add_pPr().spacing_after = value
 
     @property
     def space_before(self):
@@ -221,21 +136,14 @@ class ParagraphFormat(ElementProxy):
         objects provide convenience properties, such as :attr:`~.Length.pt` and
         :attr:`~.Length.cm`, that allow easy conversion to various length units.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.spacing_before
+        pass
 
-    @space_before.setter
-    def space_before(self, value):
-        self._element.get_or_add_pPr().spacing_before = value
 
     @lazyproperty
     def tab_stops(self):
         """|TabStops| object providing access to the tab stops defined for this
         paragraph format."""
-        pPr = self._element.get_or_add_pPr()
-        return TabStops(pPr)
+        pass
 
     @property
     def widow_control(self):
@@ -244,14 +152,8 @@ class ParagraphFormat(ElementProxy):
 
         |None| indicates its effective value is inherited from the style hierarchy.
         """
-        pPr = self._element.pPr
-        if pPr is None:
-            return None
-        return pPr.widowControl_val
+        pass
 
-    @widow_control.setter
-    def widow_control(self, value):
-        self._element.get_or_add_pPr().widowControl_val = value
 
     @staticmethod
     def _line_spacing(spacing_line, spacing_lineRule):
@@ -262,11 +164,7 @@ class ParagraphFormat(ElementProxy):
         ``WD_LINE_SPACING.MULTIPLE``, otherwise a |Length| object of absolute line
         height is returned. Returns |None| when `spacing_line` is |None|.
         """
-        if spacing_line is None:
-            return None
-        if spacing_lineRule == WD_LINE_SPACING.MULTIPLE:
-            return spacing_line / Pt(12)
-        return spacing_line
+        pass
 
     @staticmethod
     def _line_spacing_rule(line, lineRule):
@@ -276,11 +174,4 @@ class ParagraphFormat(ElementProxy):
         Returns special members of the :ref:`WdLineSpacing` enumeration when line
         spacing is single, double, or 1.5 lines.
         """
-        if lineRule == WD_LINE_SPACING.MULTIPLE:
-            if line == Twips(240):
-                return WD_LINE_SPACING.SINGLE
-            if line == Twips(360):
-                return WD_LINE_SPACING.ONE_POINT_FIVE
-            if line == Twips(480):
-                return WD_LINE_SPACING.DOUBLE
-        return lineRule
+        pass

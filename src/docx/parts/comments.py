@@ -32,20 +32,14 @@ class CommentsPart(StoryPart):
     @property
     def comments(self) -> Comments:
         """A |Comments| proxy object for the `w:comments` root element of this part."""
-        return Comments(self._comments, self)
+        pass
 
     @classmethod
     def default(cls, package: Package) -> Self:
         """A newly created comments part, containing a default empty `w:comments` element."""
-        partname = PackURI("/word/comments.xml")
-        content_type = CT.WML_COMMENTS
-        element = cast("CT_Comments", parse_xml(cls._default_comments_xml()))
-        return cls(partname, content_type, element, package)
+        pass
 
     @classmethod
     def _default_comments_xml(cls) -> bytes:
         """A byte-string containing XML for a default comments part."""
-        path = os.path.join(os.path.split(__file__)[0], "..", "templates", "default-comments.xml")
-        with open(path, "rb") as f:
-            xml_bytes = f.read()
-        return xml_bytes
+        pass

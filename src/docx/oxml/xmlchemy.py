@@ -60,31 +60,17 @@ class XmlString(str):
 
         Each attribute string is stripped of whitespace on both ends.
         """
-        attrs = attrs.strip()
-        attr_lst = attrs.split()
-        return sorted(attr_lst)
+        pass
 
     def _eq_elm_strs(self, line: str, line_2: str):
         """Return True if the element in `line_2` is XML equivalent to the element in
         `line`."""
-        front, attrs, close, text = self._parse_line(line)
-        front_2, attrs_2, close_2, text_2 = self._parse_line(line_2)
-        if front != front_2:
-            return False
-        if self._attr_seq(attrs) != self._attr_seq(attrs_2):
-            return False
-        if close != close_2:
-            return False
-        return text == text_2
+        pass
 
     @classmethod
     def _parse_line(cls, line: str) -> tuple[str, str, str, str]:
         """(front, attrs, close, text) 4-tuple result of parsing XML element `line`."""
-        match = cls._xml_elm_line_patt.match(line)
-        if match is None:
-            return "", "", "", ""
-        front, attrs, close, text = [match.group(n) for n in range(1, 5)]
-        return front, attrs, close, text
+        pass
 
 
 _T = TypeVar("_T")
@@ -121,10 +107,7 @@ class BaseAttribute:
 
     def populate_class_members(self, element_cls: MetaOxmlElement, prop_name: str) -> None:
         """Add the appropriate methods to `element_cls`."""
-        self._element_cls = element_cls
-        self._prop_name = prop_name
-
-        self._add_attr_property()
+        pass
 
     def _add_attr_property(self):
         """Add a read/write `.{prop_name}` property to the element class.
@@ -132,15 +115,8 @@ class BaseAttribute:
         The property returns the interpreted value of this attribute on access and
         changes the attribute value to its ST_* counterpart on assignment.
         """
-        property_ = property(self._getter, self._setter, None)
-        # -- assign unconditionally to overwrite element name definition --
-        setattr(self._element_cls, self._prop_name, property_)
+        pass
 
-    @property
-    def _clark_name(self):
-        if ":" in self._attr_name:
-            return qn(self._attr_name)
-        return self._attr_name
 
     @property
     def _getter(self) -> Callable[[BaseOxmlElement], Any | None]: ...
@@ -171,47 +147,19 @@ class OptionalAttribute(BaseAttribute):
     @property
     def _docstring(self):
         """String to use as `__doc__` attribute of attribute property."""
-        return (
-            f"{self._simple_type.__name__} type-converted value of"
-            f" ``{self._attr_name}`` attribute, or |None| (or specified default"
-            f" value) if not present. Assigning the default value causes the"
-            f" attribute to be removed from the element."
-        )
+        pass
 
     @property
     def _getter(
         self,
     ) -> Callable[[BaseOxmlElement], Any | None]:
         """Function suitable for `__get__()` method on attribute property descriptor."""
-
-        def get_attr_value(
-            obj: BaseOxmlElement,
-        ) -> Any | None:
-            attr_str_value = obj.get(self._clark_name)
-            if attr_str_value is None:
-                return self._default
-            return self._simple_type.from_xml(attr_str_value)
-
-        get_attr_value.__doc__ = self._docstring
-        return get_attr_value
+        pass
 
     @property
     def _setter(self) -> Callable[[BaseOxmlElement, Any], None]:
         """Function suitable for `__set__()` method on attribute property descriptor."""
-
-        def set_attr_value(obj: BaseOxmlElement, value: Any | None):
-            if value is None or value == self._default:
-                if self._clark_name in obj.attrib:
-                    del obj.attrib[self._clark_name]
-                return
-            str_value = self._simple_type.to_xml(value)
-            if str_value is None:
-                if self._clark_name in obj.attrib:
-                    del obj.attrib[self._clark_name]
-                return
-            obj.set(self._clark_name, str_value)
-
-        return set_attr_value
+        pass
 
 
 class RequiredAttribute(BaseAttribute):
@@ -228,37 +176,17 @@ class RequiredAttribute(BaseAttribute):
     def _docstring(self):
         """Return the string to use as the ``__doc__`` attribute of the property for
         this attribute."""
-        return "%s type-converted value of ``%s`` attribute." % (
-            self._simple_type.__name__,
-            self._attr_name,
-        )
+        pass
 
     @property
     def _getter(self) -> Callable[[BaseOxmlElement], Any]:
         """function object suitable for "get" side of attr property descriptor."""
-
-        def get_attr_value(obj: BaseOxmlElement) -> Any | None:
-            attr_str_value = obj.get(self._clark_name)
-            if attr_str_value is None:
-                raise InvalidXmlError(
-                    "required '%s' attribute not present on element %s" % (self._attr_name, obj.tag)
-                )
-            return self._simple_type.from_xml(attr_str_value)
-
-        get_attr_value.__doc__ = self._docstring
-        return get_attr_value
+        pass
 
     @property
     def _setter(self) -> Callable[[BaseOxmlElement, Any], None]:
         """function object suitable for "set" side of attribute property descriptor."""
-
-        def set_attr_value(obj: BaseOxmlElement, value: Any):
-            str_value = self._simple_type.to_xml(value)
-            if str_value is None:
-                raise ValueError(f"cannot assign {value} to this required attribute")
-            obj.set(self._clark_name, str_value)
-
-        return set_attr_value
+        pass
 
 
 class _BaseChildElement:
@@ -275,98 +203,45 @@ class _BaseChildElement:
 
     def populate_class_members(self, element_cls: MetaOxmlElement, prop_name: str) -> None:
         """Baseline behavior for adding the appropriate methods to `element_cls`."""
-        self._element_cls = element_cls
-        self._prop_name = prop_name
+        pass
 
     def _add_adder(self):
         """Add an ``_add_x()`` method to the element class for this child element."""
-
-        def _add_child(obj: BaseOxmlElement, **attrs: Any):
-            new_method = getattr(obj, self._new_method_name)
-            child = new_method()
-            for key, value in attrs.items():
-                setattr(child, key, value)
-            insert_method = getattr(obj, self._insert_method_name)
-            insert_method(child)
-            return child
-
-        _add_child.__doc__ = (
-            "Add a new ``<%s>`` child element unconditionally, inserted in t"
-            "he correct sequence." % self._nsptagname
-        )
-        self._add_to_class(self._add_method_name, _add_child)
+        pass
 
     def _add_creator(self):
         """Add a ``_new_{prop_name}()`` method to the element class that creates a new,
         empty element of the correct type, having no attributes."""
-        creator = self._creator
-        creator.__doc__ = (
-            'Return a "loose", newly created ``<%s>`` element having no attri'
-            "butes, text, or children." % self._nsptagname
-        )
-        self._add_to_class(self._new_method_name, creator)
+        pass
 
     def _add_getter(self):
         """Add a read-only ``{prop_name}`` property to the element class for this child
         element."""
-        property_ = property(self._getter, None, None)
-        # -- assign unconditionally to overwrite element name definition --
-        setattr(self._element_cls, self._prop_name, property_)
+        pass
 
     def _add_inserter(self):
         """Add an ``_insert_x()`` method to the element class for this child element."""
-
-        def _insert_child(obj: BaseOxmlElement, child: BaseOxmlElement):
-            obj.insert_element_before(child, *self._successors)
-            return child
-
-        _insert_child.__doc__ = (
-            "Return the passed ``<%s>`` element after inserting it as a chil"
-            "d in the correct sequence." % self._nsptagname
-        )
-        self._add_to_class(self._insert_method_name, _insert_child)
+        pass
 
     def _add_list_getter(self):
         """Add a read-only ``{prop_name}_lst`` property to the element class to retrieve
         a list of child elements matching this type."""
-        prop_name = "%s_lst" % self._prop_name
-        property_ = property(self._list_getter, None, None)
-        setattr(self._element_cls, prop_name, property_)
+        pass
 
-    @lazyproperty
-    def _add_method_name(self):
-        return "_add_%s" % self._prop_name
 
     def _add_public_adder(self):
         """Add a public ``add_x()`` method to the parent element class."""
-
-        def add_child(obj: BaseOxmlElement):
-            private_add_method = getattr(obj, self._add_method_name)
-            child = private_add_method()
-            return child
-
-        add_child.__doc__ = (
-            "Add a new ``<%s>`` child element unconditionally, inserted in t"
-            "he correct sequence." % self._nsptagname
-        )
-        self._add_to_class(self._public_add_method_name, add_child)
+        pass
 
     def _add_to_class(self, name: str, method: Callable[..., Any]):
         """Add `method` to the target class as `name`, unless `name` is already defined
         on the class."""
-        if hasattr(self._element_cls, name):
-            return
-        setattr(self._element_cls, name, method)
+        pass
 
     @property
     def _creator(self) -> Callable[[BaseOxmlElement], BaseOxmlElement]:
         """Callable that creates an empty element of the right type, with no attrs."""
-        from docx.oxml.parser import OxmlElement
-
-        def new_child_element(obj: BaseOxmlElement):
-            return OxmlElement(self._nsptagname)
-
-        return new_child_element
+        pass
 
     @property
     def _getter(self):
@@ -376,32 +251,14 @@ class _BaseChildElement:
         This default getter returns the child element with matching tag name or |None|
         if not present.
         """
+        pass
 
-        def get_child_element(obj: BaseOxmlElement):
-            return obj.find(qn(self._nsptagname))
-
-        get_child_element.__doc__ = (
-            "``<%s>`` child element or |None| if not present." % self._nsptagname
-        )
-        return get_child_element
-
-    @lazyproperty
-    def _insert_method_name(self):
-        return "_insert_%s" % self._prop_name
 
     @property
     def _list_getter(self):
         """Return a function object suitable for the "get" side of a list property
         descriptor."""
-
-        def get_child_element_list(obj: BaseOxmlElement):
-            return obj.findall(qn(self._nsptagname))
-
-        get_child_element_list.__doc__ = (
-            "A list containing each of the ``<%s>`` child elements, in the o"
-            "rder they appear." % self._nsptagname
-        )
-        return get_child_element_list
+        pass
 
     @lazyproperty
     def _public_add_method_name(self):
@@ -411,23 +268,14 @@ class _BaseChildElement:
         May be overridden to provide a friendlier API to clients having domain
         appropriate parameter names for required attributes.
         """
-        return "add_%s" % self._prop_name
+        pass
 
-    @lazyproperty
-    def _remove_method_name(self):
-        return "_remove_%s" % self._prop_name
 
-    @lazyproperty
-    def _new_method_name(self):
-        return "_new_%s" % self._prop_name
 
 
 class Choice(_BaseChildElement):
     """Defines a child element belonging to a group, only one of which may appear as a child."""
 
-    @property
-    def nsptagname(self):
-        return self._nsptagname
 
     def populate_class_members(  # pyright: ignore[reportIncompatibleMethodOverride]
         self,
@@ -436,48 +284,19 @@ class Choice(_BaseChildElement):
         successors: tuple[str, ...],
     ) -> None:
         """Add the appropriate methods to `element_cls`."""
-        self._element_cls = element_cls
-        self._group_prop_name = group_prop_name
-        self._successors = successors
-
-        self._add_getter()
-        self._add_creator()
-        self._add_inserter()
-        self._add_adder()
-        self._add_get_or_change_to_method()
+        pass
 
     def _add_get_or_change_to_method(self):
         """Add a ``get_or_change_to_x()`` method to the element class for this child
         element."""
-
-        def get_or_change_to_child(obj: BaseOxmlElement):
-            child = getattr(obj, self._prop_name)
-            if child is not None:
-                return child
-            remove_group_method = getattr(obj, self._remove_group_method_name)
-            remove_group_method()
-            add_method = getattr(obj, self._add_method_name)
-            child = add_method()
-            return child
-
-        get_or_change_to_child.__doc__ = (
-            "Return the ``<%s>`` child, replacing any other group element if found."
-        ) % self._nsptagname
-        self._add_to_class(self._get_or_change_to_method_name, get_or_change_to_child)
+        pass
 
     @property
     def _prop_name(self):
         """Property name computed from tag name, e.g. a:schemeClr -> schemeClr."""
-        start = self._nsptagname.index(":") + 1 if ":" in self._nsptagname else 0
-        return self._nsptagname[start:]
+        pass
 
-    @lazyproperty
-    def _get_or_change_to_method_name(self):
-        return "get_or_change_to_%s" % self._prop_name
 
-    @lazyproperty
-    def _remove_group_method_name(self):
-        return "_remove_%s" % self._group_prop_name
 
 
 class OneAndOnlyOne(_BaseChildElement):
@@ -488,24 +307,13 @@ class OneAndOnlyOne(_BaseChildElement):
 
     def populate_class_members(self, element_cls: MetaOxmlElement, prop_name: str) -> None:
         """Add the appropriate methods to `element_cls`."""
-        super(OneAndOnlyOne, self).populate_class_members(element_cls, prop_name)
-        self._add_getter()
+        pass
 
     @property
     def _getter(self):
         """Return a function object suitable for the "get" side of the property
         descriptor."""
-
-        def get_child_element(obj: BaseOxmlElement):
-            child = obj.find(qn(self._nsptagname))
-            if child is None:
-                raise InvalidXmlError(
-                    "required ``<%s>`` child element not present" % self._nsptagname
-                )
-            return child
-
-        get_child_element.__doc__ = "Required ``<%s>`` child element." % self._nsptagname
-        return get_child_element
+        pass
 
 
 class OneOrMore(_BaseChildElement):
@@ -514,13 +322,7 @@ class OneOrMore(_BaseChildElement):
 
     def populate_class_members(self, element_cls: MetaOxmlElement, prop_name: str) -> None:
         """Add the appropriate methods to `element_cls`."""
-        super(OneOrMore, self).populate_class_members(element_cls, prop_name)
-        self._add_list_getter()
-        self._add_creator()
-        self._add_inserter()
-        self._add_adder()
-        self._add_public_adder()
-        delattr(element_cls, prop_name)
+        pass
 
 
 class ZeroOrMore(_BaseChildElement):
@@ -528,13 +330,7 @@ class ZeroOrMore(_BaseChildElement):
 
     def populate_class_members(self, element_cls: MetaOxmlElement, prop_name: str) -> None:
         """Add the appropriate methods to `element_cls`."""
-        super(ZeroOrMore, self).populate_class_members(element_cls, prop_name)
-        self._add_list_getter()
-        self._add_creator()
-        self._add_inserter()
-        self._add_adder()
-        self._add_public_adder()
-        delattr(element_cls, prop_name)
+        pass
 
 
 class ZeroOrOne(_BaseChildElement):
@@ -542,42 +338,17 @@ class ZeroOrOne(_BaseChildElement):
 
     def populate_class_members(self, element_cls: MetaOxmlElement, prop_name: str) -> None:
         """Add the appropriate methods to `element_cls`."""
-        super(ZeroOrOne, self).populate_class_members(element_cls, prop_name)
-        self._add_getter()
-        self._add_creator()
-        self._add_inserter()
-        self._add_adder()
-        self._add_get_or_adder()
-        self._add_remover()
+        pass
 
     def _add_get_or_adder(self):
         """Add a ``get_or_add_x()`` method to the element class for this child
         element."""
-
-        def get_or_add_child(obj: BaseOxmlElement):
-            child = getattr(obj, self._prop_name)
-            if child is None:
-                add_method = getattr(obj, self._add_method_name)
-                child = add_method()
-            return child
-
-        get_or_add_child.__doc__ = (
-            "Return the ``<%s>`` child element, newly added if not present."
-        ) % self._nsptagname
-        self._add_to_class(self._get_or_add_method_name, get_or_add_child)
+        pass
 
     def _add_remover(self):
         """Add a ``_remove_x()`` method to the element class for this child element."""
+        pass
 
-        def _remove_child(obj: BaseOxmlElement):
-            obj.remove_all(self._nsptagname)
-
-        _remove_child.__doc__ = ("Remove all ``<%s>`` child elements.") % self._nsptagname
-        self._add_to_class(self._remove_method_name, _remove_child)
-
-    @lazyproperty
-    def _get_or_add_method_name(self):
-        return "get_or_add_%s" % self._prop_name
 
 
 class ZeroOrOneChoice(_BaseChildElement):
@@ -590,53 +361,30 @@ class ZeroOrOneChoice(_BaseChildElement):
 
     def populate_class_members(self, element_cls: MetaOxmlElement, prop_name: str) -> None:
         """Add the appropriate methods to `element_cls`."""
-        super(ZeroOrOneChoice, self).populate_class_members(element_cls, prop_name)
-        self._add_choice_getter()
-        for choice in self._choices:
-            choice.populate_class_members(element_cls, self._prop_name, self._successors)
-        self._add_group_remover()
+        pass
 
     def _add_choice_getter(self):
         """Add a read-only ``{prop_name}`` property to the element class that returns
         the present member of this group, or |None| if none are present."""
-        property_ = property(self._choice_getter, None, None)
-        # assign unconditionally to overwrite element name definition
-        setattr(self._element_cls, self._prop_name, property_)
+        pass
 
     def _add_group_remover(self):
         """Add a ``_remove_eg_x()`` method to the element class for this choice
         group."""
-
-        def _remove_choice_group(obj: BaseOxmlElement):
-            for tagname in self._member_nsptagnames:
-                obj.remove_all(tagname)
-
-        _remove_choice_group.__doc__ = "Remove the current choice group child element if present."
-        self._add_to_class(self._remove_choice_group_method_name, _remove_choice_group)
+        pass
 
     @property
     def _choice_getter(self):
         """Return a function object suitable for the "get" side of the property
         descriptor."""
-
-        def get_group_member_element(obj: BaseOxmlElement):
-            return obj.first_child_found_in(*self._member_nsptagnames)
-
-        get_group_member_element.__doc__ = (
-            "Return the child element belonging to this element group, or "
-            "|None| if no member child is present."
-        )
-        return get_group_member_element
+        pass
 
     @lazyproperty
     def _member_nsptagnames(self):
         """Sequence of namespace-prefixed tagnames, one for each of the member elements
         of this choice group."""
-        return [choice.nsptagname for choice in self._choices]
+        pass
 
-    @lazyproperty
-    def _remove_choice_group_method_name(self):
-        return "_remove_%s" % self._prop_name
 
 
 # -- lxml typing isn't quite right here, just ignore this error on _Element --
@@ -655,26 +403,12 @@ class BaseOxmlElement(etree.ElementBase, metaclass=MetaOxmlElement):
 
     def first_child_found_in(self, *tagnames: str) -> _Element | None:
         """First child with tag in `tagnames`, or None if not found."""
-        for tagname in tagnames:
-            child = self.find(qn(tagname))
-            if child is not None:
-                return child
-        return None
+        pass
 
-    def insert_element_before(self, elm: ElementBase, *tagnames: str):
-        successor = self.first_child_found_in(*tagnames)
-        if successor is not None:
-            successor.addprevious(elm)
-        else:
-            self.append(elm)
-        return elm
 
     def remove_all(self, *tagnames: str) -> None:
         """Remove child elements with tagname (e.g. "a:p") in `tagnames`."""
-        for tagname in tagnames:
-            matching = self.findall(qn(tagname))
-            for child in matching:
-                self.remove(child)
+        pass
 
     @property
     def xml(self) -> str:
@@ -689,8 +423,5 @@ class BaseOxmlElement(etree.ElementBase, metaclass=MetaOxmlElement):
 
         Provides standard Open XML namespace mapping (`nsmap`) in centralized location.
         """
-        return super().xpath(xpath_str, namespaces=nsmap)
+        pass
 
-    @property
-    def _nsptag(self) -> str:
-        return NamespacePrefixedTag.from_clark_name(self.tag)

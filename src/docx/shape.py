@@ -41,11 +41,6 @@ class InlineShapes(Parented):
     def __len__(self):
         return len(self._inline_lst)
 
-    @property
-    def _inline_lst(self):
-        body = self._body
-        xpath = "//w:p/w:r/w:drawing/wp:inline"
-        return body.xpath(xpath)
 
 
 class InlineShape:
@@ -62,12 +57,8 @@ class InlineShape:
 
         The display height of this inline shape as an |Emu| instance.
         """
-        return self._inline.extent.cy
+        pass
 
-    @height.setter
-    def height(self, cy: Length):
-        self._inline.extent.cy = cy
-        self._inline.graphic.graphicData.pic.spPr.cy = cy
 
     @property
     def type(self):
@@ -76,18 +67,7 @@ class InlineShape:
 
         Read-only.
         """
-        graphicData = self._inline.graphic.graphicData
-        uri = graphicData.uri
-        if uri == nsmap["pic"]:
-            blip = graphicData.pic.blipFill.blip
-            if blip.link is not None:
-                return WD_INLINE_SHAPE.LINKED_PICTURE
-            return WD_INLINE_SHAPE.PICTURE
-        if uri == nsmap["c"]:
-            return WD_INLINE_SHAPE.CHART
-        if uri == nsmap["dgm"]:
-            return WD_INLINE_SHAPE.SMART_ART
-        return WD_INLINE_SHAPE.NOT_IMPLEMENTED
+        pass
 
     @property
     def width(self):
@@ -95,9 +75,5 @@ class InlineShape:
 
         The display width of this inline shape as an |Emu| instance.
         """
-        return self._inline.extent.cx
+        pass
 
-    @width.setter
-    def width(self, cx: Length):
-        self._inline.extent.cx = cx
-        self._inline.graphic.graphicData.pic.spPr.cx = cx

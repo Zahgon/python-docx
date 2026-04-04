@@ -41,21 +41,8 @@ class ColorFormat(ElementProxy):
         theme color is removed. Assigning |None| causes any color to be removed such that the
         effective color is inherited from the style hierarchy.
         """
-        color = self._color
-        if color is None:
-            return None
-        if color.val == ST_HexColorAuto.AUTO:
-            return None
-        return cast(RGBColor, color.val)
+        pass
 
-    @rgb.setter
-    def rgb(self, value: RGBColor | None):
-        if value is None and self._color is None:
-            return
-        rPr = self._element.get_or_add_rPr()
-        rPr._remove_color()  # pyright: ignore[reportPrivateUsage]
-        if value is not None:
-            rPr.get_or_add_color().val = value
 
     @property
     def theme_color(self) -> MSO_THEME_COLOR | None:
@@ -70,18 +57,8 @@ class ColorFormat(ElementProxy):
         |None| causes any color specification to be removed such that the effective color is
         inherited from the style hierarchy.
         """
-        color = self._color
-        if color is None:
-            return None
-        return color.themeColor
+        pass
 
-    @theme_color.setter
-    def theme_color(self, value: MSO_THEME_COLOR | None):
-        if value is None:
-            if self._color is not None and self._element.rPr is not None:
-                self._element.rPr._remove_color()  # pyright: ignore[reportPrivateUsage]
-            return
-        self._element.get_or_add_rPr().get_or_add_color().themeColor = value
 
     @property
     def type(self) -> MSO_COLOR_TYPE | None:
@@ -91,14 +68,7 @@ class ColorFormat(ElementProxy):
         color is defined. Its value is |None| if no color is applied at this level, which causes
         the effective color to be inherited from the style hierarchy.
         """
-        color = self._color
-        if color is None:
-            return None
-        if color.themeColor is not None:
-            return MSO_COLOR_TYPE.THEME
-        if color.val == ST_HexColorAuto.AUTO:
-            return MSO_COLOR_TYPE.AUTO
-        return MSO_COLOR_TYPE.RGB
+        pass
 
     @property
     def _color(self) -> CT_Color | None:
@@ -106,7 +76,4 @@ class ColorFormat(ElementProxy):
 
         Helper to factor out repetitive element access.
         """
-        rPr = self._element.rPr
-        if rPr is None:
-            return None
-        return rPr.color
+        pass

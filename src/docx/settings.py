@@ -28,8 +28,5 @@ class Settings(ElementProxy):
 
         Read/write.
         """
-        return self._settings.evenAndOddHeaders_val
+        pass
 
-    @odd_and_even_pages_header_footer.setter
-    def odd_and_even_pages_header_footer(self, value: bool):
-        self._settings.evenAndOddHeaders_val = value

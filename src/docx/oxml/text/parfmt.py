@@ -126,158 +126,62 @@ class CT_PPr(BaseOxmlElement):
 
         Returns |None| if the `w:ind` child is not present.
         """
-        ind = self.ind
-        if ind is None:
-            return None
-        hanging = ind.hanging
-        if hanging is not None:
-            return Length(-hanging)
-        firstLine = ind.firstLine
-        if firstLine is None:
-            return None
-        return firstLine
+        pass
 
-    @first_line_indent.setter
-    def first_line_indent(self, value: Length | None):
-        if self.ind is None and value is None:
-            return
-        ind = self.get_or_add_ind()
-        ind.firstLine = ind.hanging = None
-        if value is None:
-            return
-        elif value < 0:
-            ind.hanging = -value
-        else:
-            ind.firstLine = value
 
     @property
     def ind_left(self) -> Length | None:
         """The value of `w:ind/@w:left` or |None| if not present."""
-        ind = self.ind
-        if ind is None:
-            return None
-        return ind.left
+        pass
 
-    @ind_left.setter
-    def ind_left(self, value: Length | None):
-        if value is None and self.ind is None:
-            return
-        ind = self.get_or_add_ind()
-        ind.left = value
 
     @property
     def ind_right(self) -> Length | None:
         """The value of `w:ind/@w:right` or |None| if not present."""
-        ind = self.ind
-        if ind is None:
-            return None
-        return ind.right
+        pass
 
-    @ind_right.setter
-    def ind_right(self, value: Length | None):
-        if value is None and self.ind is None:
-            return
-        ind = self.get_or_add_ind()
-        ind.right = value
 
     @property
     def jc_val(self) -> WD_ALIGN_PARAGRAPH | None:
         """Value of the `<w:jc>` child element or |None| if not present."""
-        return self.jc.val if self.jc is not None else None
+        pass
 
-    @jc_val.setter
-    def jc_val(self, value):
-        if value is None:
-            self._remove_jc()
-            return
-        self.get_or_add_jc().val = value
 
     @property
     def keepLines_val(self):
         """The value of `keepLines/@val` or |None| if not present."""
-        keepLines = self.keepLines
-        if keepLines is None:
-            return None
-        return keepLines.val
+        pass
 
-    @keepLines_val.setter
-    def keepLines_val(self, value):
-        if value is None:
-            self._remove_keepLines()
-        else:
-            self.get_or_add_keepLines().val = value
 
     @property
     def keepNext_val(self):
         """The value of `keepNext/@val` or |None| if not present."""
-        keepNext = self.keepNext
-        if keepNext is None:
-            return None
-        return keepNext.val
+        pass
 
-    @keepNext_val.setter
-    def keepNext_val(self, value):
-        if value is None:
-            self._remove_keepNext()
-        else:
-            self.get_or_add_keepNext().val = value
 
     @property
     def pageBreakBefore_val(self):
         """The value of `pageBreakBefore/@val` or |None| if not present."""
-        pageBreakBefore = self.pageBreakBefore
-        if pageBreakBefore is None:
-            return None
-        return pageBreakBefore.val
+        pass
 
-    @pageBreakBefore_val.setter
-    def pageBreakBefore_val(self, value):
-        if value is None:
-            self._remove_pageBreakBefore()
-        else:
-            self.get_or_add_pageBreakBefore().val = value
 
     @property
     def spacing_after(self):
         """The value of `w:spacing/@w:after` or |None| if not present."""
-        spacing = self.spacing
-        if spacing is None:
-            return None
-        return spacing.after
+        pass
 
-    @spacing_after.setter
-    def spacing_after(self, value):
-        if value is None and self.spacing is None:
-            return
-        self.get_or_add_spacing().after = value
 
     @property
     def spacing_before(self):
         """The value of `w:spacing/@w:before` or |None| if not present."""
-        spacing = self.spacing
-        if spacing is None:
-            return None
-        return spacing.before
+        pass
 
-    @spacing_before.setter
-    def spacing_before(self, value):
-        if value is None and self.spacing is None:
-            return
-        self.get_or_add_spacing().before = value
 
     @property
     def spacing_line(self):
         """The value of `w:spacing/@w:line` or |None| if not present."""
-        spacing = self.spacing
-        if spacing is None:
-            return None
-        return spacing.line
+        pass
 
-    @spacing_line.setter
-    def spacing_line(self, value):
-        if value is None and self.spacing is None:
-            return
-        self.get_or_add_spacing().line = value
 
     @property
     def spacing_lineRule(self):
@@ -289,27 +193,13 @@ class CT_PPr(BaseOxmlElement):
         `MULTIPLE` based on the value of `w:spacing/@w:line` if that behavior is
         desired.
         """
-        spacing = self.spacing
-        if spacing is None:
-            return None
-        lineRule = spacing.lineRule
-        if lineRule is None and spacing.line is not None:
-            return WD_LINE_SPACING.MULTIPLE
-        return lineRule
+        pass
 
-    @spacing_lineRule.setter
-    def spacing_lineRule(self, value):
-        if value is None and self.spacing is None:
-            return
-        self.get_or_add_spacing().lineRule = value
 
     @property
     def style(self) -> str | None:
         """String contained in `./w:pStyle/@val`, or None if child is not present."""
-        pStyle = self.pStyle
-        if pStyle is None:
-            return None
-        return pStyle.val
+        pass
 
     @style.setter
     def style(self, style: str | None):
@@ -317,26 +207,13 @@ class CT_PPr(BaseOxmlElement):
 
         If `style` is |None|, remove `./w:pStyle` when present.
         """
-        if style is None:
-            self._remove_pStyle()
-            return
-        pStyle = self.get_or_add_pStyle()
-        pStyle.val = style
+        pass
 
     @property
     def widowControl_val(self):
         """The value of `widowControl/@val` or |None| if not present."""
-        widowControl = self.widowControl
-        if widowControl is None:
-            return None
-        return widowControl.val
+        pass
 
-    @widowControl_val.setter
-    def widowControl_val(self, value):
-        if value is None:
-            self._remove_widowControl()
-        else:
-            self.get_or_add_widowControl().val = value
 
 
 class CT_Spacing(BaseOxmlElement):
@@ -382,11 +259,4 @@ class CT_TabStops(BaseOxmlElement):
 
     def insert_tab_in_order(self, pos, align, leader):
         """Insert a newly created `w:tab` child element in `pos` order."""
-        new_tab = self._new_tab()
-        new_tab.pos, new_tab.val, new_tab.leader = pos, align, leader
-        for tab in self.tab_lst:
-            if new_tab.pos < tab.pos:
-                tab.addprevious(new_tab)
-                return new_tab
-        self.append(new_tab)
-        return new_tab
+        pass

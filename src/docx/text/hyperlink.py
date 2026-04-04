@@ -40,8 +40,7 @@ class Hyperlink(Parented):
         heading from the table-of-contents (TOC), the address is blank. The bookmark
         reference (like "_Toc147925734") is stored in the `.fragment` property.
         """
-        rId = self._hyperlink.rId
-        return self._parent.part.rels[rId].target_ref if rId else ""
+        pass
 
     @property
     def contains_page_break(self) -> bool:
@@ -53,7 +52,7 @@ class Hyperlink(Parented):
         practice. Still, this value should be understood to mean that "one-or-more"
         rendered page breaks are present.
         """
-        return bool(self._hyperlink.lastRenderedPageBreaks)
+        pass
 
     @property
     def fragment(self) -> str:
@@ -77,7 +76,7 @@ class Hyperlink(Parented):
         sometimes with the address, depending on how the URL is inserted, so don't
         depend on this field being empty to indicate no fragment is present.
         """
-        return self._hyperlink.anchor or ""
+        pass
 
     @property
     def runs(self) -> list[Run]:
@@ -88,7 +87,7 @@ class Hyperlink(Parented):
         example part of the hyperlink is bold or the text was changed after the document
         was saved.
         """
-        return [Run(r, self._parent) for r in self._hyperlink.r_lst]
+        pass
 
     @property
     def text(self) -> str:
@@ -98,7 +97,7 @@ class Hyperlink(Parented):
         respectively. Note that rendered page-breaks can occur within a hyperlink but
         they are not reflected in this text.
         """
-        return self._hyperlink.text
+        pass
 
     @property
     def url(self) -> str:
@@ -115,7 +114,4 @@ class Hyperlink(Parented):
         separated by the fragment-separator hash ("#"). Otherwise this value is the same
         as that of the `.address` property.
         """
-        address, fragment = self.address, self.fragment
-        if not address:
-            return ""
-        return f"{address}#{fragment}" if fragment else address
+        pass

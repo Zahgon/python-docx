@@ -34,39 +34,35 @@ class DocumentPart(StoryPart):
 
     def add_footer_part(self):
         """Return (footer_part, rId) pair for newly-created footer part."""
-        footer_part = FooterPart.new(self.package)
-        rId = self.relate_to(footer_part, RT.FOOTER)
-        return footer_part, rId
+        pass
 
     def add_header_part(self):
         """Return (header_part, rId) pair for newly-created header part."""
-        header_part = HeaderPart.new(self.package)
-        rId = self.relate_to(header_part, RT.HEADER)
-        return header_part, rId
+        pass
 
     @property
     def comments(self) -> Comments:
         """|Comments| object providing access to the comments added to this document."""
-        return self._comments_part.comments
+        pass
 
     @property
     def core_properties(self) -> CoreProperties:
         """A |CoreProperties| object providing read/write access to the core properties
         of this document."""
-        return self.package.core_properties
+        pass
 
     @property
     def document(self):
         """A |Document| object providing access to the content of this document."""
-        return Document(self._element, self)
+        pass
 
     def drop_header_part(self, rId: str) -> None:
         """Remove related header part identified by `rId`."""
-        self.drop_rel(rId)
+        pass
 
     def footer_part(self, rId: str):
         """Return |FooterPart| related by `rId`."""
-        return self.related_parts[rId]
+        pass
 
     def get_style(self, style_id: str | None, style_type: WD_STYLE_TYPE) -> BaseStyle:
         """Return the style in this document matching `style_id`.
@@ -74,7 +70,7 @@ class DocumentPart(StoryPart):
         Returns the default style for `style_type` if `style_id` is |None| or does not
         match a defined style of `style_type`.
         """
-        return self.styles.get_by_id(style_id, style_type)
+        pass
 
     def get_style_id(self, style_or_name, style_type):
         """Return the style_id (|str|) of the style of `style_type` matching
@@ -84,16 +80,16 @@ class DocumentPart(StoryPart):
         `style_or_name` is itself |None|. Raises if `style_or_name` is a style of the
         wrong type or names a style not present in the document.
         """
-        return self.styles.get_style_id(style_or_name, style_type)
+        pass
 
     def header_part(self, rId: str):
         """Return |HeaderPart| related by `rId`."""
-        return self.related_parts[rId]
+        pass
 
     @lazyproperty
     def inline_shapes(self):
         """The |InlineShapes| instance containing the inline shapes in the document."""
-        return InlineShapes(self._element.body, self)
+        pass
 
     @lazyproperty
     def numbering_part(self) -> NumberingPart:
@@ -101,29 +97,24 @@ class DocumentPart(StoryPart):
 
         Creates an empty numbering part if one is not present.
         """
-        try:
-            return cast(NumberingPart, self.part_related_by(RT.NUMBERING))
-        except KeyError:
-            numbering_part = NumberingPart.new()
-            self.relate_to(numbering_part, RT.NUMBERING)
-            return numbering_part
+        pass
 
     def save(self, path_or_stream: str | IO[bytes]):
         """Save this document to `path_or_stream`, which can be either a path to a
         filesystem location (a string) or a file-like object."""
-        self.package.save(path_or_stream)
+        pass
 
     @property
     def settings(self) -> Settings:
         """A |Settings| object providing access to the settings in the settings part of
         this document."""
-        return self._settings_part.settings
+        pass
 
     @property
     def styles(self):
         """A |Styles| object providing access to the styles in the styles part of this
         document."""
-        return self._styles_part.styles
+        pass
 
     @property
     def _comments_part(self) -> CommentsPart:
@@ -131,13 +122,7 @@ class DocumentPart(StoryPart):
 
         Creates a default comments part if one is not present.
         """
-        try:
-            return cast(CommentsPart, self.part_related_by(RT.COMMENTS))
-        except KeyError:
-            assert self.package is not None
-            comments_part = CommentsPart.default(self.package)
-            self.relate_to(comments_part, RT.COMMENTS)
-            return comments_part
+        pass
 
     @property
     def _settings_part(self) -> SettingsPart:
@@ -146,12 +131,7 @@ class DocumentPart(StoryPart):
 
         Creates a default settings part if one is not present.
         """
-        try:
-            return cast(SettingsPart, self.part_related_by(RT.SETTINGS))
-        except KeyError:
-            settings_part = SettingsPart.default(self.package)
-            self.relate_to(settings_part, RT.SETTINGS)
-            return settings_part
+        pass
 
     @property
     def _styles_part(self) -> StylesPart:
@@ -159,11 +139,4 @@ class DocumentPart(StoryPart):
 
         Creates an empty styles part if one is not present.
         """
-        try:
-            return cast(StylesPart, self.part_related_by(RT.STYLES))
-        except KeyError:
-            package = self.package
-            assert package is not None
-            styles_part = StylesPart.default(package)
-            self.relate_to(styles_part, RT.STYLES)
-            return styles_part
+        pass

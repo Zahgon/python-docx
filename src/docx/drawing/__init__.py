@@ -34,14 +34,7 @@ class Drawing(Parented):
         Note this does not distinguish between inline and floating images. The presence of either
         one will cause this value to be `True`.
         """
-        xpath_expr = (
-            # -- an inline picture --
-            "./wp:inline/a:graphic/a:graphicData/pic:pic"
-            # -- a floating picture --
-            " | ./wp:anchor/a:graphic/a:graphicData/pic:pic"
-        )
-        # -- xpath() will return a list, empty if there are no matches --
-        return bool(self._drawing.xpath(xpath_expr))
+        pass
 
     @property
     def image(self) -> Image:
@@ -50,10 +43,4 @@ class Drawing(Parented):
         Raises `ValueError` when this drawing does contains something other than a picture. Use
         `.has_picture` to qualify drawing objects before using this property.
         """
-        picture_rIds = self._drawing.xpath(".//pic:blipFill/a:blip/@r:embed")
-        if not picture_rIds:
-            raise ValueError("drawing does not contain a picture")
-        rId = picture_rIds[0]
-        doc_part = self.part
-        image_part = doc_part.related_parts[rId]
-        return image_part.image
+        pass

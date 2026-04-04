@@ -51,12 +51,7 @@ class BlockItemContainer(StoryChild):
         If `style` is |None|, no paragraph style is applied, which has the same effect
         as applying the 'Normal' style.
         """
-        paragraph = self._add_paragraph()
-        if text:
-            paragraph.add_run(text)
-        if style is not None:
-            paragraph.style = style
-        return paragraph
+        pass
 
     def add_table(self, rows: int, cols: int, width: Length) -> Table:
         """Return table of `width` having `rows` rows and `cols` columns.
@@ -65,18 +60,11 @@ class BlockItemContainer(StoryChild):
 
         `width` is evenly distributed between the table columns.
         """
-        from docx.table import Table
-
-        tbl = CT_Tbl.new_tbl(rows, cols, width)
-        self._element._insert_tbl(tbl)  # pyright: ignore[reportPrivateUsage]
-        return Table(tbl, self)
+        pass
 
     def iter_inner_content(self) -> Iterator[Paragraph | Table]:
         """Generate each `Paragraph` or `Table` in this container in document order."""
-        from docx.table import Table
-
-        for element in self._element.inner_content_elements:
-            yield (Paragraph(element, self) if isinstance(element, CT_P) else Table(element, self))
+        pass
 
     @property
     def paragraphs(self):
@@ -84,7 +72,7 @@ class BlockItemContainer(StoryChild):
 
         Read-only.
         """
-        return [Paragraph(p, self) for p in self._element.p_lst]
+        pass
 
     @property
     def tables(self):
@@ -92,10 +80,8 @@ class BlockItemContainer(StoryChild):
 
         Read-only.
         """
-        from docx.table import Table
-
-        return [Table(tbl, self) for tbl in self._element.tbl_lst]
+        pass
 
     def _add_paragraph(self):
         """Return paragraph newly added to the end of the content in this container."""
-        return Paragraph(self._element.add_p(), self)
+        pass

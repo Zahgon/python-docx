@@ -17,7 +17,7 @@ class NumberingPart(XmlPart):
     def numbering_definitions(self):
         """The |_NumberingDefinitions| instance containing the numbering definitions
         (<w:num> element proxies) for this numbering part."""
-        return _NumberingDefinitions(self._element)
+        pass
 
 
 class _NumberingDefinitions:

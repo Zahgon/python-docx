@@ -36,23 +36,11 @@ class Table(StoryChild):
 
     def add_column(self, width: Length):
         """Return a |_Column| object of `width`, newly added rightmost to the table."""
-        tblGrid = self._tbl.tblGrid
-        gridCol = tblGrid.add_gridCol()
-        gridCol.w = width
-        for tr in self._tbl.tr_lst:
-            tc = tr.add_tc()
-            tc.width = width
-        return _Column(gridCol, self)
+        pass
 
     def add_row(self):
         """Return a |_Row| instance, newly added bottom-most to the table."""
-        tbl = self._tbl
-        tr = tbl.add_tr()
-        for gridCol in tbl.tblGrid.gridCol_lst:
-            tc = tr.add_tc()
-            if gridCol.w is not None:
-                tc.width = gridCol.w
-        return _Row(tr, self)
+        pass
 
     @property
     def alignment(self) -> WD_TABLE_ALIGNMENT | None:
@@ -62,11 +50,8 @@ class Table(StoryChild):
         table between the page margins. |None| if no setting is specified, causing the
         effective value to be inherited from the style hierarchy.
         """
-        return self._tblPr.alignment
+        pass
 
-    @alignment.setter
-    def alignment(self, value: WD_TABLE_ALIGNMENT | None):
-        self._tblPr.alignment = value
 
     @property
     def autofit(self) -> bool:
@@ -76,45 +61,36 @@ class Table(StoryChild):
         |False| if table layout is fixed. Column widths are adjusted in either case if
         total column width exceeds page width. Read/write boolean.
         """
-        return self._tblPr.autofit
+        pass
 
-    @autofit.setter
-    def autofit(self, value: bool):
-        self._tblPr.autofit = value
 
     def cell(self, row_idx: int, col_idx: int) -> _Cell:
         """|_Cell| at `row_idx`, `col_idx` intersection.
 
         (0, 0) is the top, left-most cell.
         """
-        cell_idx = col_idx + (row_idx * self._column_count)
-        return self._cells[cell_idx]
+        pass
 
     def column_cells(self, column_idx: int) -> list[_Cell]:
         """Sequence of cells in the column at `column_idx` in this table."""
-        cells = self._cells
-        idxs = range(column_idx, len(cells), self._column_count)
-        return [cells[idx] for idx in idxs]
+        pass
 
     @lazyproperty
     def columns(self):
         """|_Columns| instance representing the sequence of columns in this table."""
-        return _Columns(self._tbl, self)
+        pass
 
     def row_cells(self, row_idx: int) -> list[_Cell]:
         """DEPRECATED: Use `table.rows[row_idx].cells` instead.
 
         Sequence of cells in the row at `row_idx` in this table.
         """
-        column_count = self._column_count
-        start = row_idx * column_count
-        end = start + column_count
-        return self._cells[start:end]
+        pass
 
     @lazyproperty
     def rows(self) -> _Rows:
         """|_Rows| instance containing the sequence of rows in this table."""
-        return _Rows(self._tbl, self)
+        pass
 
     @property
     def style(self) -> _TableStyle | None:
@@ -129,13 +105,8 @@ class Table(StoryChild):
         in the user interface; a hyphen, if it appears, must be removed. For example,
         `Light Shading - Accent 1` becomes `Light Shading Accent 1`.
         """
-        style_id = self._tbl.tblStyle_val
-        return cast("_TableStyle | None", self.part.get_style(style_id, WD_STYLE_TYPE.TABLE))
+        pass
 
-    @style.setter
-    def style(self, style_or_name: _TableStyle | str | None):
-        style_id = self.part.get_style_id(style_or_name, WD_STYLE_TYPE.TABLE)
-        self._tbl.tblStyle_val = style_id
 
     @property
     def table(self):
@@ -145,7 +116,7 @@ class Table(StoryChild):
         This is the terminus of a series of `parent._table` calls from an arbitrary
         child through its ancestors.
         """
-        return self
+        pass
 
     @property
     def table_direction(self) -> WD_TABLE_DIRECTION | None:
@@ -154,11 +125,8 @@ class Table(StoryChild):
         For example: `WD_TABLE_DIRECTION.LTR`. |None| indicates the value is inherited
         from the style hierarchy.
         """
-        return cast("WD_TABLE_DIRECTION | None", self._tbl.bidiVisual_val)
+        pass
 
-    @table_direction.setter
-    def table_direction(self, value: WD_TABLE_DIRECTION | None):
-        self._element.bidiVisual_val = value
 
     @property
     def _cells(self) -> list[_Cell]:
@@ -167,26 +135,13 @@ class Table(StoryChild):
         If the table contains a span, one or more |_Cell| object references are
         repeated.
         """
-        col_count = self._column_count
-        cells: list[_Cell] = []
-        for tc in self._tbl.iter_tcs():
-            for grid_span_idx in range(tc.grid_span):
-                if tc.vMerge == ST_Merge.CONTINUE:
-                    cells.append(cells[-col_count])
-                elif grid_span_idx > 0:
-                    cells.append(cells[-1])
-                else:
-                    cells.append(_Cell(tc, self))
-        return cells
+        pass
 
     @property
     def _column_count(self):
         """The number of grid columns in this table."""
-        return self._tbl.col_count
+        pass
 
-    @property
-    def _tblPr(self) -> CT_TblPr:
-        return self._tbl.tblPr
 
 
 class _Cell(BlockItemContainer):
@@ -208,7 +163,7 @@ class _Cell(BlockItemContainer):
         `text` can also include newline (``\\n``) or carriage return (``\\r``)
         characters, each of which is converted to a line break.
         """
-        return super(_Cell, self).add_paragraph(text, style)
+        pass
 
     def add_table(  # pyright: ignore[reportIncompatibleMethodOverride]
         self, rows: int, cols: int
@@ -220,10 +175,7 @@ class _Cell(BlockItemContainer):
         An empty paragraph is added after the table because Word requires a paragraph
         element as the last element in every cell.
         """
-        width = self.width if self.width is not None else Inches(1)
-        table = super(_Cell, self).add_table(rows, cols, width)
-        self.add_paragraph()
-        return table
+        pass
 
     @property
     def grid_span(self) -> int:
@@ -232,7 +184,7 @@ class _Cell(BlockItemContainer):
         A "normal" cell has a grid-span of 1. A horizontally merged cell has a grid-span of 2 or
         more.
         """
-        return self._tc.grid_span
+        pass
 
     def merge(self, other_cell: _Cell):
         """Return a merged cell created by spanning the rectangular region having this
@@ -240,9 +192,7 @@ class _Cell(BlockItemContainer):
 
         Raises |InvalidSpanError| if the cells do not define a rectangular region.
         """
-        tc, tc_2 = self._tc, other_cell._tc
-        merged_tc = tc.merge(tc_2)
-        return _Cell(merged_tc, self._parent)
+        pass
 
     @property
     def paragraphs(self):
@@ -251,7 +201,7 @@ class _Cell(BlockItemContainer):
         A table cell is required to contain at least one block-level element and end
         with a paragraph. By default, a new cell contains a single paragraph. Read-only
         """
-        return super(_Cell, self).paragraphs
+        pass
 
     @property
     def tables(self):
@@ -259,7 +209,7 @@ class _Cell(BlockItemContainer):
 
         Read-only.
         """
-        return super(_Cell, self).tables
+        pass
 
     @property
     def text(self) -> str:
@@ -268,7 +218,7 @@ class _Cell(BlockItemContainer):
         Assigning a string to this property replaces all existing content with a single
         paragraph containing the assigned text in a single run.
         """
-        return "\n".join(p.text for p in self.paragraphs)
+        pass
 
     @text.setter
     def text(self, text: str):
@@ -277,11 +227,7 @@ class _Cell(BlockItemContainer):
         Set entire contents of cell to the string `text`. Any existing content or
         revisions are replaced.
         """
-        tc = self._tc
-        tc.clear_content()
-        p = tc.add_p()
-        r = p.add_r()
-        r.text = text
+        pass
 
     @property
     def vertical_alignment(self):
@@ -291,24 +237,14 @@ class _Cell(BlockItemContainer):
         Assigning |None| causes any explicitly defined vertical alignment to be removed,
         restoring inheritance.
         """
-        tcPr = self._element.tcPr
-        if tcPr is None:
-            return None
-        return tcPr.vAlign_val
+        pass
 
-    @vertical_alignment.setter
-    def vertical_alignment(self, value: WD_CELL_VERTICAL_ALIGNMENT | None):
-        tcPr = self._element.get_or_add_tcPr()
-        tcPr.vAlign_val = value
 
     @property
     def width(self):
         """The width of this cell in EMU, or |None| if no explicit width is set."""
-        return self._tc.width
+        pass
 
-    @width.setter
-    def width(self, value: Length):
-        self._tc.width = value
 
 
 class _Column(Parented):
@@ -322,26 +258,23 @@ class _Column(Parented):
     @property
     def cells(self) -> tuple[_Cell, ...]:
         """Sequence of |_Cell| instances corresponding to cells in this column."""
-        return tuple(self.table.column_cells(self._index))
+        pass
 
     @property
     def table(self) -> Table:
         """Reference to the |Table| object this column belongs to."""
-        return self._parent.table
+        pass
 
     @property
     def width(self) -> Length | None:
         """The width of this column in EMU, or |None| if no explicit width is set."""
-        return self._gridCol.w
+        pass
 
-    @width.setter
-    def width(self, value: Length | None):
-        self._gridCol.w = value
 
     @property
     def _index(self):
         """Index of this column in its table, starting from zero."""
-        return self._gridCol.gridCol_idx
+        pass
 
 
 class _Columns(Parented):
@@ -374,14 +307,13 @@ class _Columns(Parented):
     @property
     def table(self) -> Table:
         """Reference to the |Table| object this column collection belongs to."""
-        return self._parent.table
+        pass
 
     @property
     def _gridCol_lst(self):
         """Sequence containing ``<w:gridCol>`` elements for this table, each
         representing a table column."""
-        tblGrid = self._tbl.tblGrid
-        return tblGrid.gridCol_lst
+        pass
 
 
 class _Row(Parented):
@@ -406,36 +338,7 @@ class _Row(Parented):
           layout-grid positions using `.grid_cols_before` and `.grid_cols_after`.
 
         """
-
-        def iter_tc_cells(tc: CT_Tc) -> Iterator[_Cell]:
-            """Generate a cell object for each layout-grid cell in `tc`.
-
-            In particular, a `<w:tc>` element with a horizontal "span" with generate the same cell
-            multiple times, one for each grid-cell being spanned. This approximates a row in a
-            "uniform" table, where each row has a cell for each column in the table.
-            """
-            # -- a cell comprising the second or later row of a vertical span is indicated by
-            # -- tc.vMerge="continue" (the default value of the `w:vMerge` attribute, when it is
-            # -- present in the XML). The `w:tc` element at the same grid-offset in the prior row
-            # -- is guaranteed to be the same width (gridSpan). So we can delegate content
-            # -- discovery to that prior-row `w:tc` element (recursively) until we arrive at the
-            # -- "root" cell -- for the vertical span.
-            if tc.vMerge == "continue":
-                yield from iter_tc_cells(tc._tc_above)  # pyright: ignore[reportPrivateUsage]
-                return
-
-            # -- Otherwise, vMerge is either "restart" or None, meaning this `tc` holds the actual
-            # -- content of the cell (whether it is vertically merged or not).
-            cell = _Cell(tc, self.table)
-            for _ in range(tc.grid_span):
-                yield cell
-
-        def _iter_row_cells() -> Iterator[_Cell]:
-            """Generate `_Cell` instance for each populated layout-grid cell in this row."""
-            for tc in self._tr.tc_lst:
-                yield from iter_tc_cells(tc)
-
-        return tuple(_iter_row_cells())
+        pass
 
     @property
     def grid_cols_after(self) -> int:
@@ -452,7 +355,7 @@ class _Row(Parented):
         table. Visually this appears as a column (at the beginning or end, not in the middle) with
         one or more cells missing.
         """
-        return self._tr.grid_after
+        pass
 
     @property
     def grid_cols_before(self) -> int:
@@ -469,17 +372,14 @@ class _Row(Parented):
         e.g. `_Row.cells` could have length `n` for one row and `n - m` for the next row in the same
         table.
         """
-        return self._tr.grid_before
+        pass
 
     @property
     def height(self) -> Length | None:
         """Return a |Length| object representing the height of this cell, or |None| if
         no explicit height is set."""
-        return self._tr.trHeight_val
+        pass
 
-    @height.setter
-    def height(self, value: Length | None):
-        self._tr.trHeight_val = value
 
     @property
     def height_rule(self) -> WD_ROW_HEIGHT_RULE | None:
@@ -487,21 +387,18 @@ class _Row(Parented):
 
         This value is |None| if no explicit height_rule is set.
         """
-        return self._tr.trHeight_hRule
+        pass
 
-    @height_rule.setter
-    def height_rule(self, value: WD_ROW_HEIGHT_RULE | None):
-        self._tr.trHeight_hRule = value
 
     @property
     def table(self) -> Table:
         """Reference to the |Table| object this row belongs to."""
-        return self._parent.table
+        pass
 
     @property
     def _index(self) -> int:
         """Index of this row in its table, starting from zero."""
-        return self._tr.tr_idx
+        pass
 
 
 class _Rows(Parented):
@@ -534,4 +431,4 @@ class _Rows(Parented):
     @property
     def table(self) -> Table:
         """Reference to the |Table| object this row collection belongs to."""
-        return self._parent.table
+        pass

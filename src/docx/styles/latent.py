@@ -26,9 +26,7 @@ class LatentStyles(ElementProxy):
     def add_latent_style(self, name):
         """Return a newly added |_LatentStyle| object to override the inherited defaults
         defined in this latent styles object for the built-in style having `name`."""
-        lsdException = self._element.add_lsdException()
-        lsdException.name = BabelFish.ui2internal(name)
-        return _LatentStyle(lsdException)
+        pass
 
     @property
     def default_priority(self):
@@ -37,11 +35,8 @@ class LatentStyles(ElementProxy):
 
         |None| if no value is assigned, which causes Word to use the default value 99.
         """
-        return self._element.defUIPriority
+        pass
 
-    @default_priority.setter
-    def default_priority(self, value):
-        self._element.defUIPriority = value
 
     @property
     def default_to_hidden(self):
@@ -50,11 +45,8 @@ class LatentStyles(ElementProxy):
 
         A hidden style does not appear in the recommended list or in the style gallery.
         """
-        return self._element.bool_prop("defSemiHidden")
+        pass
 
-    @default_to_hidden.setter
-    def default_to_hidden(self, value):
-        self._element.set_bool_prop("defSemiHidden", value)
 
     @property
     def default_to_locked(self):
@@ -65,31 +57,22 @@ class LatentStyles(ElementProxy):
         cannot be applied to document content. This behavior is only active when
         formatting protection is turned on for the document (via the Developer menu).
         """
-        return self._element.bool_prop("defLockedState")
+        pass
 
-    @default_to_locked.setter
-    def default_to_locked(self, value):
-        self._element.set_bool_prop("defLockedState", value)
 
     @property
     def default_to_quick_style(self):
         """Boolean specifying whether the default behavior for latent styles is to
         appear in the style gallery when not hidden."""
-        return self._element.bool_prop("defQFormat")
+        pass
 
-    @default_to_quick_style.setter
-    def default_to_quick_style(self, value):
-        self._element.set_bool_prop("defQFormat", value)
 
     @property
     def default_to_unhide_when_used(self):
         """Boolean specifying whether the default behavior for latent styles is to be
         unhidden when first applied to content."""
-        return self._element.bool_prop("defUnhideWhenUsed")
+        pass
 
-    @default_to_unhide_when_used.setter
-    def default_to_unhide_when_used(self, value):
-        self._element.set_bool_prop("defUnhideWhenUsed", value)
 
     @property
     def load_count(self):
@@ -100,11 +83,8 @@ class LatentStyles(ElementProxy):
         template sets this value to 276, accounting for the built-in styles in Word
         2010.
         """
-        return self._element.count
+        pass
 
-    @load_count.setter
-    def load_count(self, value):
-        self._element.count = value
 
 
 class _LatentStyle(ElementProxy):
@@ -124,8 +104,7 @@ class _LatentStyle(ElementProxy):
         Attempting to access any attributes on this object after calling this method
         will raise |AttributeError|.
         """
-        self._element.delete()
-        self._element = None
+        pass
 
     @property
     def hidden(self):
@@ -135,11 +114,8 @@ class _LatentStyle(ElementProxy):
         |None| indicates the effective value is inherited from the parent
         ``<w:latentStyles>`` element.
         """
-        return self._element.on_off_prop("semiHidden")
+        pass
 
-    @hidden.setter
-    def hidden(self, value):
-        self._element.set_on_off_prop("semiHidden", value)
 
     @property
     def locked(self):
@@ -149,25 +125,19 @@ class _LatentStyle(ElementProxy):
         cannot be applied to document content. This behavior is only active when
         formatting protection is turned on for the document (via the Developer menu).
         """
-        return self._element.on_off_prop("locked")
+        pass
 
-    @locked.setter
-    def locked(self, value):
-        self._element.set_on_off_prop("locked", value)
 
     @property
     def name(self):
         """The name of the built-in style this exception applies to."""
-        return BabelFish.internal2ui(self._element.name)
+        pass
 
     @property
     def priority(self):
         """The integer sort key for this latent style in the Word UI."""
-        return self._element.uiPriority
+        pass
 
-    @priority.setter
-    def priority(self, value):
-        self._element.uiPriority = value
 
     @property
     def quick_style(self):
@@ -177,11 +147,8 @@ class _LatentStyle(ElementProxy):
         |None| indicates the effective value should be inherited from the default values
         in its parent |LatentStyles| object.
         """
-        return self._element.on_off_prop("qFormat")
+        pass
 
-    @quick_style.setter
-    def quick_style(self, value):
-        self._element.set_on_off_prop("qFormat", value)
 
     @property
     def unhide_when_used(self):
@@ -191,8 +158,5 @@ class _LatentStyle(ElementProxy):
         |None| indicates the effective value should be inherited from the default
         specified by its parent |LatentStyles| object.
         """
-        return self._element.on_off_prop("unhideWhenUsed")
+        pass
 
-    @unhide_when_used.setter
-    def unhide_when_used(self, value):
-        self._element.set_on_off_prop("unhideWhenUsed", value)

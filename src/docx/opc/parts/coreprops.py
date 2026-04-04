@@ -26,23 +26,11 @@ class CorePropertiesPart(XmlPart):
     def default(cls, package: OpcPackage):
         """Return a new |CorePropertiesPart| object initialized with default values for
         its base properties."""
-        core_properties_part = cls._new(package)
-        core_properties = core_properties_part.core_properties
-        core_properties.title = "Word Document"
-        core_properties.last_modified_by = "python-docx"
-        core_properties.revision = 1
-        core_properties.modified = dt.datetime.now(dt.timezone.utc)
-        return core_properties_part
+        pass
 
     @property
     def core_properties(self):
         """A |CoreProperties| object providing read/write access to the core properties
         contained in this core properties part."""
-        return CoreProperties(self.element)
+        pass
 
-    @classmethod
-    def _new(cls, package: OpcPackage) -> CorePropertiesPart:
-        partname = PackURI("/docProps/core.xml")
-        content_type = CT.OPC_CORE_PROPERTIES
-        coreProperties = CT_CoreProperties.new()
-        return CorePropertiesPart(partname, content_type, coreProperties, package)

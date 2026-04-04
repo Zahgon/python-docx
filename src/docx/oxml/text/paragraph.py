@@ -32,32 +32,22 @@ class CT_P(BaseOxmlElement):
 
     def add_p_before(self) -> CT_P:
         """Return a new `<w:p>` element inserted directly prior to this one."""
-        new_p = cast(CT_P, OxmlElement("w:p"))
-        self.addprevious(new_p)
-        return new_p
+        pass
 
     @property
     def alignment(self) -> WD_PARAGRAPH_ALIGNMENT | None:
         """The value of the `<w:jc>` grandchild element or |None| if not present."""
-        pPr = self.pPr
-        if pPr is None:
-            return None
-        return pPr.jc_val
+        pass
 
-    @alignment.setter
-    def alignment(self, value: WD_PARAGRAPH_ALIGNMENT):
-        pPr = self.get_or_add_pPr()
-        pPr.jc_val = value
 
     def clear_content(self):
         """Remove all child elements, except the `<w:pPr>` element if present."""
-        for child in self.xpath("./*[not(self::w:pPr)]"):
-            self.remove(child)
+        pass
 
     @property
     def inner_content_elements(self) -> List[CT_R | CT_Hyperlink]:
         """Run and hyperlink children of the `w:p` element, in document order."""
-        return self.xpath("./w:r | ./w:hyperlink")
+        pass
 
     @property
     def lastRenderedPageBreaks(self) -> List[CT_LastRenderedPageBreak]:
@@ -66,15 +56,11 @@ class CT_P(BaseOxmlElement):
         Rendered page-breaks commonly occur in a run but can also occur in a run inside
         a hyperlink. This returns both.
         """
-        return self.xpath(
-            "./w:r/w:lastRenderedPageBreak | ./w:hyperlink/w:r/w:lastRenderedPageBreak"
-        )
+        pass
 
     def set_sectPr(self, sectPr: CT_SectPr):
         """Unconditionally replace or add `sectPr` as grandchild in correct sequence."""
-        pPr = self.get_or_add_pPr()
-        pPr._remove_sectPr()
-        pPr._insert_sectPr(sectPr)
+        pass
 
     @property
     def style(self) -> str | None:
@@ -82,15 +68,8 @@ class CT_P(BaseOxmlElement):
 
         |None| if not present.
         """
-        pPr = self.pPr
-        if pPr is None:
-            return None
-        return pPr.style
+        pass
 
-    @style.setter
-    def style(self, style: str | None):
-        pPr = self.get_or_add_pPr()
-        pPr.style = style
 
     @property
     def text(self):  # pyright: ignore[reportIncompatibleMethodOverride]
@@ -99,8 +78,5 @@ class CT_P(BaseOxmlElement):
         Inner-content child elements like `w:r` and `w:hyperlink` are translated to
         their text equivalent.
         """
-        return "".join(e.text for e in self.xpath("w:r | w:hyperlink"))
+        pass
 
-    def _insert_pPr(self, pPr: CT_PPr) -> CT_PPr:
-        self.insert(0, pPr)
-        return pPr

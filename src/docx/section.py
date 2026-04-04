@@ -39,11 +39,8 @@ class Section:
         `None` when no bottom margin has been specified. Assigning |None| removes any
         bottom-margin setting.
         """
-        return self._sectPr.bottom_margin
+        pass
 
-    @bottom_margin.setter
-    def bottom_margin(self, value: int | Length | None):
-        self._sectPr.bottom_margin = value
 
     @property
     def different_first_page_header_footer(self) -> bool:
@@ -52,11 +49,8 @@ class Section:
         Read/write. The definition of the first-page header and footer are accessed
         using :attr:`.first_page_header` and :attr:`.first_page_footer` respectively.
         """
-        return self._sectPr.titlePg_val
+        pass
 
-    @different_first_page_header_footer.setter
-    def different_first_page_header_footer(self, value: bool):
-        self._sectPr.titlePg_val = value
 
     @property
     def even_page_footer(self) -> _Footer:
@@ -65,7 +59,7 @@ class Section:
         The content of this footer definition is ignored unless the document setting
         :attr:`~.Settings.odd_and_even_pages_header_footer` is set True.
         """
-        return _Footer(self._sectPr, self._document_part, WD_HEADER_FOOTER.EVEN_PAGE)
+        pass
 
     @property
     def even_page_header(self) -> _Header:
@@ -74,7 +68,7 @@ class Section:
         The content of this header definition is ignored unless the document setting
         :attr:`~.Settings.odd_and_even_pages_header_footer` is set True.
         """
-        return _Header(self._sectPr, self._document_part, WD_HEADER_FOOTER.EVEN_PAGE)
+        pass
 
     @property
     def first_page_footer(self) -> _Footer:
@@ -83,7 +77,7 @@ class Section:
         The content of this footer definition is ignored unless the property
         :attr:`.different_first_page_header_footer` is set True.
         """
-        return _Footer(self._sectPr, self._document_part, WD_HEADER_FOOTER.FIRST_PAGE)
+        pass
 
     @property
     def first_page_header(self) -> _Header:
@@ -92,7 +86,7 @@ class Section:
         The content of this header definition is ignored unless the property
         :attr:`.different_first_page_header_footer` is set True.
         """
-        return _Header(self._sectPr, self._document_part, WD_HEADER_FOOTER.FIRST_PAGE)
+        pass
 
     @lazyproperty
     def footer(self) -> _Footer:
@@ -101,7 +95,7 @@ class Section:
         The default footer is used for odd-numbered pages when separate odd/even footers
         are enabled. It is used for both odd and even-numbered pages otherwise.
         """
-        return _Footer(self._sectPr, self._document_part, WD_HEADER_FOOTER.PRIMARY)
+        pass
 
     @property
     def footer_distance(self) -> Length | None:
@@ -109,11 +103,8 @@ class Section:
 
         Read/write. |None| if no setting is present in the XML.
         """
-        return self._sectPr.footer
+        pass
 
-    @footer_distance.setter
-    def footer_distance(self, value: int | Length | None):
-        self._sectPr.footer = value
 
     @property
     def gutter(self) -> Length | None:
@@ -126,11 +117,8 @@ class Section:
         This setting applies to all pages in this section.
 
         """
-        return self._sectPr.gutter
+        pass
 
-    @gutter.setter
-    def gutter(self, value: int | Length | None):
-        self._sectPr.gutter = value
 
     @lazyproperty
     def header(self) -> _Header:
@@ -139,7 +127,7 @@ class Section:
         The default header is used for odd-numbered pages when separate odd/even headers
         are enabled. It is used for both odd and even-numbered pages otherwise.
         """
-        return _Header(self._sectPr, self._document_part, WD_HEADER_FOOTER.PRIMARY)
+        pass
 
     @property
     def header_distance(self) -> Length | None:
@@ -148,29 +136,22 @@ class Section:
         Read/write. |None| if no setting is present in the XML. Assigning |None| causes
         default value to be used.
         """
-        return self._sectPr.header
+        pass
 
-    @header_distance.setter
-    def header_distance(self, value: int | Length | None):
-        self._sectPr.header = value
 
     def iter_inner_content(self) -> Iterator[Paragraph | Table]:
         """Generate each Paragraph or Table object in this `section`.
 
         Items appear in document order.
         """
-        for element in self._sectPr.iter_inner_content():
-            yield (Paragraph(element, self) if isinstance(element, CT_P) else Table(element, self))
+        pass
 
     @property
     def left_margin(self) -> Length | None:
         """|Length| object representing the left margin for all pages in this section in
         English Metric Units."""
-        return self._sectPr.left_margin
+        pass
 
-    @left_margin.setter
-    def left_margin(self, value: int | Length | None):
-        self._sectPr.left_margin = value
 
     @property
     def orientation(self) -> WD_ORIENTATION:
@@ -178,11 +159,8 @@ class Section:
 
         One of ``WD_ORIENT.PORTRAIT`` or ``WD_ORIENT.LANDSCAPE``.
         """
-        return self._sectPr.orientation
+        pass
 
-    @orientation.setter
-    def orientation(self, value: WD_ORIENTATION | None):
-        self._sectPr.orientation = value
 
     @property
     def page_height(self) -> Length | None:
@@ -193,11 +171,8 @@ class Section:
         Page orientation is taken into account, so for example, its expected value
         would be ``Inches(8.5)`` for letter-sized paper when orientation is landscape.
         """
-        return self._sectPr.page_height
+        pass
 
-    @page_height.setter
-    def page_height(self, value: Length | None):
-        self._sectPr.page_height = value
 
     @property
     def page_width(self) -> Length | None:
@@ -209,25 +184,16 @@ class Section:
         Page orientation is taken into account, so for example, its expected value
         would be ``Inches(11)`` for letter-sized paper when orientation is landscape.
         """
-        return self._sectPr.page_width
+        pass
 
-    @page_width.setter
-    def page_width(self, value: Length | None):
-        self._sectPr.page_width = value
 
-    @property
-    def part(self) -> StoryPart:
-        return self._document_part
 
     @property
     def right_margin(self) -> Length | None:
         """|Length| object representing the right margin for all pages in this section
         in English Metric Units."""
-        return self._sectPr.right_margin
+        pass
 
-    @right_margin.setter
-    def right_margin(self, value: Length | None):
-        self._sectPr.right_margin = value
 
     @property
     def start_type(self) -> WD_SECTION_START:
@@ -236,21 +202,15 @@ class Section:
         For exmple, ``WD_SECTION_START.ODD_PAGE`` if the section should begin on the
         next odd page, possibly inserting two page-breaks instead of one.
         """
-        return self._sectPr.start_type
+        pass
 
-    @start_type.setter
-    def start_type(self, value: WD_SECTION_START | None):
-        self._sectPr.start_type = value
 
     @property
     def top_margin(self) -> Length | None:
         """|Length| object representing the top margin for all pages in this section in
         English Metric Units."""
-        return self._sectPr.top_margin
+        pass
 
-    @top_margin.setter
-    def top_margin(self, value: Length | None):
-        self._sectPr.top_margin = value
 
 
 class Sections(Sequence[Section]):
@@ -310,19 +270,8 @@ class _BaseHeaderFooter(BlockItemContainer):
         section. Assigning ``False`` causes a new, empty definition to be added for this
         section, but only if no definition is already present.
         """
-        # ---absence of a header/footer part indicates "linked" behavior---
-        return not self._has_definition
+        pass
 
-    @is_linked_to_previous.setter
-    def is_linked_to_previous(self, value: bool) -> None:
-        new_state = bool(value)
-        # ---do nothing when value is not being changed---
-        if new_state == self.is_linked_to_previous:
-            return
-        if new_state is True:
-            self._drop_definition()
-        else:
-            self._add_definition()
 
     @property
     def part(self) -> HeaderPart | FooterPart:
@@ -331,9 +280,7 @@ class _BaseHeaderFooter(BlockItemContainer):
         This overrides `BlockItemContainer.part` and is required to support image
         insertion and perhaps other content like hyperlinks.
         """
-        # ---should not appear in documentation;
-        # ---not an interface property, even though public
-        return self._get_or_add_definition()
+        pass
 
     def _add_definition(self) -> HeaderPart | FooterPart:
         """Return newly-added header/footer part."""
@@ -351,7 +298,7 @@ class _BaseHeaderFooter(BlockItemContainer):
     @property
     def _element(self):
         """`w:hdr` or `w:ftr` element, root of header/footer part."""
-        return self._get_or_add_definition().element
+        pass
 
     def _get_or_add_definition(self) -> HeaderPart | FooterPart:
         """Return HeaderPart or FooterPart object for this section.
@@ -362,16 +309,7 @@ class _BaseHeaderFooter(BlockItemContainer):
         first section), a new definition is added for that first section and then
         returned.
         """
-        # ---note this method is called recursively to access inherited definitions---
-        # ---case-1: definition is not inherited---
-        if self._has_definition:
-            return self._definition
-        # ---case-2: definition is inherited and belongs to second-or-later section---
-        prior_headerfooter = self._prior_headerfooter
-        if prior_headerfooter:
-            return prior_headerfooter._get_or_add_definition()
-        # ---case-3: definition is inherited, but belongs to first section---
-        return self._add_definition()
+        pass
 
     @property
     def _has_definition(self) -> bool:
@@ -399,38 +337,26 @@ class _Footer(_BaseHeaderFooter):
 
     def _add_definition(self) -> FooterPart:
         """Return newly-added footer part."""
-        footer_part, rId = self._document_part.add_footer_part()
-        self._sectPr.add_footerReference(self._hdrftr_index, rId)
-        return footer_part
+        pass
 
     @property
     def _definition(self):
         """|FooterPart| object containing content of this footer."""
-        footerReference = self._sectPr.get_footerReference(self._hdrftr_index)
-        # -- currently this is never called when `._has_definition` evaluates False --
-        assert footerReference is not None
-        return self._document_part.footer_part(footerReference.rId)
+        pass
 
     def _drop_definition(self):
         """Remove footer definition (footer part) associated with this section."""
-        rId = self._sectPr.remove_footerReference(self._hdrftr_index)
-        self._document_part.drop_rel(rId)
+        pass
 
     @property
     def _has_definition(self) -> bool:
         """True if a footer is defined for this section."""
-        footerReference = self._sectPr.get_footerReference(self._hdrftr_index)
-        return footerReference is not None
+        pass
 
     @property
     def _prior_headerfooter(self):
         """|_Footer| proxy on prior sectPr element or None if this is first section."""
-        preceding_sectPr = self._sectPr.preceding_sectPr
-        return (
-            None
-            if preceding_sectPr is None
-            else _Footer(preceding_sectPr, self._document_part, self._hdrftr_index)
-        )
+        pass
 
 
 class _Header(_BaseHeaderFooter):
@@ -445,35 +371,23 @@ class _Header(_BaseHeaderFooter):
 
     def _add_definition(self):
         """Return newly-added header part."""
-        header_part, rId = self._document_part.add_header_part()
-        self._sectPr.add_headerReference(self._hdrftr_index, rId)
-        return header_part
+        pass
 
     @property
     def _definition(self):
         """|HeaderPart| object containing content of this header."""
-        headerReference = self._sectPr.get_headerReference(self._hdrftr_index)
-        # -- currently this is never called when `._has_definition` evaluates False --
-        assert headerReference is not None
-        return self._document_part.header_part(headerReference.rId)
+        pass
 
     def _drop_definition(self):
         """Remove header definition associated with this section."""
-        rId = self._sectPr.remove_headerReference(self._hdrftr_index)
-        self._document_part.drop_header_part(rId)
+        pass
 
     @property
     def _has_definition(self) -> bool:
         """True if a header is explicitly defined for this section."""
-        headerReference = self._sectPr.get_headerReference(self._hdrftr_index)
-        return headerReference is not None
+        pass
 
     @property
     def _prior_headerfooter(self):
         """|_Header| proxy on prior sectPr element or None if this is first section."""
-        preceding_sectPr = self._sectPr.preceding_sectPr
-        return (
-            None
-            if preceding_sectPr is None
-            else _Header(preceding_sectPr, self._document_part, self._hdrftr_index)
-        )
+        pass

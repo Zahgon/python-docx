@@ -39,54 +39,23 @@ class CT_R(BaseOxmlElement):
 
     def add_t(self, text: str) -> CT_Text:
         """Return a newly added `<w:t>` element containing `text`."""
-        t = self._add_t(text=text)
-        if len(text.strip()) < len(text):
-            t.set(qn("xml:space"), "preserve")
-        return t
+        pass
 
     def add_drawing(self, inline_or_anchor: CT_Inline | CT_Anchor) -> CT_Drawing:
         """Return newly appended `CT_Drawing` (`w:drawing`) child element.
 
         The `w:drawing` element has `inline_or_anchor` as its child.
         """
-        drawing = self._add_drawing()
-        drawing.append(inline_or_anchor)
-        return drawing
+        pass
 
     def clear_content(self) -> None:
         """Remove all child elements except a `w:rPr` element if present."""
-        # -- remove all run inner-content except a `w:rPr` when present. --
-        for e in self.xpath("./*[not(self::w:rPr)]"):
-            self.remove(e)
+        pass
 
     @property
     def inner_content_items(self) -> List[str | CT_Drawing | CT_LastRenderedPageBreak]:
         """Text of run, possibly punctuated by `w:lastRenderedPageBreak` elements."""
-        from docx.oxml.text.pagebreak import CT_LastRenderedPageBreak
-
-        accum = TextAccumulator()
-
-        def iter_items() -> Iterator[str | CT_Drawing | CT_LastRenderedPageBreak]:
-            for e in self.xpath(
-                "w:br"
-                " | w:cr"
-                " | w:drawing"
-                " | w:lastRenderedPageBreak"
-                " | w:noBreakHyphen"
-                " | w:ptab"
-                " | w:t"
-                " | w:tab"
-            ):
-                if isinstance(e, (CT_Drawing, CT_LastRenderedPageBreak)):
-                    yield from accum.pop()
-                    yield e
-                else:
-                    accum.push(str(e))
-
-            # -- don't forget the "tail" string --
-            yield from accum.pop()
-
-        return list(iter_items())
+        pass
 
     def insert_comment_range_end_and_reference_below(self, comment_id: int) -> None:
         """Insert a `w:commentRangeEnd` and `w:commentReference` element after this run.
@@ -94,17 +63,16 @@ class CT_R(BaseOxmlElement):
         The `w:commentRangeEnd` element is the immediate sibling of this `w:r` and is followed by
         a `w:r` containing the `w:commentReference` element.
         """
-        self.addnext(self._new_comment_reference_run(comment_id))
-        self.addnext(OxmlElement("w:commentRangeEnd", attrs={qn("w:id"): str(comment_id)}))
+        pass
 
     def insert_comment_range_start_above(self, comment_id: int) -> None:
         """Insert a `w:commentRangeStart` element with `comment_id` before this run."""
-        self.addprevious(OxmlElement("w:commentRangeStart", attrs={qn("w:id"): str(comment_id)}))
+        pass
 
     @property
     def lastRenderedPageBreaks(self) -> List[CT_LastRenderedPageBreak]:
         """All `w:lastRenderedPageBreaks` descendants of this run."""
-        return self.xpath("./w:lastRenderedPageBreak")
+        pass
 
     @property
     def style(self) -> str | None:
@@ -112,10 +80,7 @@ class CT_R(BaseOxmlElement):
 
         |None| if that element is not present.
         """
-        rPr = self.rPr
-        if rPr is None:
-            return None
-        return rPr.style
+        pass
 
     @style.setter
     def style(self, style: str | None):
@@ -123,8 +88,7 @@ class CT_R(BaseOxmlElement):
 
         If `style` is None, remove the style element.
         """
-        rPr = self.get_or_add_rPr()
-        rPr.style = style
+        pass
 
     @property
     def text(self) -> str:
@@ -133,18 +97,9 @@ class CT_R(BaseOxmlElement):
         Inner-content child elements like `w:tab` are translated to their text
         equivalent.
         """
-        return "".join(
-            str(e) for e in self.xpath("w:br | w:cr | w:noBreakHyphen | w:ptab | w:t | w:tab")
-        )
+        pass
 
-    @text.setter
-    def text(self, text: str):  # pyright: ignore[reportIncompatibleMethodOverride]
-        self.clear_content()
-        _RunContentAppender.append_to_run_from_text(self, text)
 
-    def _insert_rPr(self, rPr: CT_RPr) -> CT_RPr:
-        self.insert(0, rPr)
-        return rPr
 
     def _new_comment_reference_run(self, comment_id: int) -> CT_R:
         """Return a new `w:r` element with `w:commentReference` referencing `comment_id`.
@@ -157,11 +112,7 @@ class CT_R(BaseOxmlElement):
             </w:r>
 
         """
-        r = cast(CT_R, OxmlElement("w:r"))
-        rPr = r.get_or_add_rPr()
-        rPr.style = "CommentReference"
-        r.append(OxmlElement("w:commentReference", attrs={qn("w:id"): str(comment_id)}))
-        return r
+        pass
 
 
 # ------------------------------------------------------------------------------------
@@ -275,14 +226,11 @@ class _RunContentAppender:
     @classmethod
     def append_to_run_from_text(cls, r: CT_R, text: str):
         """Append inner-content elements for `text` to `r` element."""
-        appender = cls(r)
-        appender.add_text(text)
+        pass
 
     def add_text(self, text: str):
         """Append inner-content elements for `text` to the `w:r` element."""
-        for char in text:
-            self.add_char(char)
-        self.flush()
+        pass
 
     def add_char(self, char: str):
         """Process next character of input through finite state maching (FSM).
@@ -291,17 +239,5 @@ class _RunContentAppender:
         hidden behind the `.flush()` method which must be called at the end of text to
         ensure any pending `<w:t>` element is written.
         """
-        if char == "\t":
-            self.flush()
-            self._r.add_tab()
-        elif char in "\r\n":
-            self.flush()
-            self._r.add_br()
-        else:
-            self._bfr.append(char)
+        pass
 
-    def flush(self):
-        text = "".join(self._bfr)
-        if text:
-            self._r.add_t(text)
-        self._bfr.clear()

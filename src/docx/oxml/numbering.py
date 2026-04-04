@@ -24,7 +24,7 @@ class CT_Num(BaseOxmlElement):
     def add_lvlOverride(self, ilvl):
         """Return a newly added CT_NumLvl (<w:lvlOverride>) element having its ``ilvl``
         attribute set to `ilvl`."""
-        return self._add_lvlOverride(ilvl=ilvl)
+        pass
 
     @classmethod
     def new(cls, num_id, abstractNum_id):
@@ -47,7 +47,7 @@ class CT_NumLvl(BaseOxmlElement):
     def add_startOverride(self, val):
         """Return a newly added CT_DecimalNumber element having tagname
         ``w:startOverride`` and ``val`` attribute set to `val`."""
-        return self._add_startOverride(val=val)
+        pass
 
 
 class CT_NumPr(BaseOxmlElement):
@@ -84,26 +84,15 @@ class CT_Numbering(BaseOxmlElement):
     def add_num(self, abstractNum_id):
         """Return a newly added CT_Num (<w:num>) element referencing the abstract
         numbering definition identified by `abstractNum_id`."""
-        next_num_id = self._next_numId
-        num = CT_Num.new(next_num_id, abstractNum_id)
-        return self._insert_num(num)
+        pass
 
     def num_having_numId(self, numId):
         """Return the ``<w:num>`` child element having ``numId`` attribute matching
         `numId`."""
-        xpath = './w:num[@w:numId="%d"]' % numId
-        try:
-            return self.xpath(xpath)[0]
-        except IndexError:
-            raise KeyError("no <w:num> element with numId %d" % numId)
+        pass
 
     @property
     def _next_numId(self):
         """The first ``numId`` unused by a ``<w:num>`` element, starting at 1 and
         filling any gaps in numbering between existing ``<w:num>`` elements."""
-        numId_strs = self.xpath("./w:num/@w:numId")
-        num_ids = [int(numId_str) for numId_str in numId_strs]
-        for num in range(1, len(num_ids) + 2):
-            if num not in num_ids:
-                break
-        return num
+        pass

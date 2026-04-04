@@ -97,10 +97,7 @@ class CT_Inline(BaseOxmlElement):
 
         The contents of the `pic:pic` element is taken from the argument values.
         """
-        pic_id = 0  # Word doesn't seem to use this, but does not omit it
-        pic = CT_Picture.new(pic_id, filename, rId, cx, cy)
-        inline = cls.new(cx, cy, shape_id, pic)
-        return inline
+        pass
 
     @classmethod
     def _inline_xml(cls):
@@ -239,28 +236,14 @@ class CT_ShapeProperties(BaseOxmlElement):
     @property
     def cx(self):
         """Shape width as an instance of Emu, or None if not present."""
-        xfrm = self.xfrm
-        if xfrm is None:
-            return None
-        return xfrm.cx
+        pass
 
-    @cx.setter
-    def cx(self, value):
-        xfrm = self.get_or_add_xfrm()
-        xfrm.cx = value
 
     @property
     def cy(self):
         """Shape height as an instance of Emu, or None if not present."""
-        xfrm = self.xfrm
-        if xfrm is None:
-            return None
-        return xfrm.cy
+        pass
 
-    @cy.setter
-    def cy(self, value):
-        xfrm = self.get_or_add_xfrm()
-        xfrm.cy = value
 
 
 class CT_StretchInfoProperties(BaseOxmlElement):
@@ -274,26 +257,6 @@ class CT_Transform2D(BaseOxmlElement):
     off = ZeroOrOne("a:off", successors=("a:ext",))
     ext = ZeroOrOne("a:ext", successors=())
 
-    @property
-    def cx(self):
-        ext = self.ext
-        if ext is None:
-            return None
-        return ext.cx
 
-    @cx.setter
-    def cx(self, value):
-        ext = self.get_or_add_ext()
-        ext.cx = value
 
-    @property
-    def cy(self):
-        ext = self.ext
-        if ext is None:
-            return None
-        return ext.cy
 
-    @cy.setter
-    def cy(self, value):
-        ext = self.get_or_add_ext()
-        ext.cy = value

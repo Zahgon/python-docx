@@ -34,7 +34,7 @@ class CT_Hyperlink(BaseOxmlElement):
     @property
     def lastRenderedPageBreaks(self) -> List[CT_LastRenderedPageBreak]:
         """All `w:lastRenderedPageBreak` descendants of this hyperlink."""
-        return self.xpath("./w:r/w:lastRenderedPageBreak")
+        pass
 
     @property
     def text(self) -> str:  # pyright: ignore[reportIncompatibleMethodOverride]
@@ -42,4 +42,4 @@ class CT_Hyperlink(BaseOxmlElement):
 
         `CT_Hyperlink` stores the hyperlink-text as one or more `w:r` children.
         """
-        return "".join(r.text for r in self.xpath("w:r"))
+        pass

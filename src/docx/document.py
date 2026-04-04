@@ -74,18 +74,7 @@ class Document(ElementProxy):
         `initials` attribute by default and we follow that convention by using the empty string
         when no `initials` argument is provided.
         """
-        # -- normalize `runs` to a sequence of runs --
-        runs = [runs] if isinstance(runs, Run) else runs
-        first_run = runs[0]
-        last_run = runs[-1]
-
-        # -- Note that comments can only appear in the document part --
-        comment = self.comments.add_comment(text=text, author=author, initials=initials)
-
-        # -- let the first run orchestrate placement of the comment range start and end --
-        first_run.mark_comment_range(last_run, comment.comment_id)
-
-        return comment
+        pass
 
     def add_heading(self, text: str = "", level: int = 1):
         """Return a heading paragraph newly added to the end of the document.
@@ -95,16 +84,11 @@ class Document(ElementProxy):
         is 1 (or omitted), `Heading 1` is used. Otherwise the style is set to `Heading
         {level}`. Raises |ValueError| if `level` is outside the range 0-9.
         """
-        if not 0 <= level <= 9:
-            raise ValueError("level must be in range 0-9, got %d" % level)
-        style = "Title" if level == 0 else "Heading %d" % level
-        return self.add_paragraph(text, style)
+        pass
 
     def add_page_break(self):
         """Return newly |Paragraph| object containing only a page break."""
-        paragraph = self.add_paragraph()
-        paragraph.add_run().add_break(WD_BREAK.PAGE)
-        return paragraph
+        pass
 
     def add_paragraph(self, text: str = "", style: str | ParagraphStyle | None = None) -> Paragraph:
         """Return paragraph newly added to the end of the document.
@@ -116,7 +100,7 @@ class Document(ElementProxy):
         carriage return (``\\r``) characters, each of which is converted to a line
         break.
         """
-        return self._body.add_paragraph(text, style)
+        pass
 
     def add_picture(
         self,
@@ -134,8 +118,7 @@ class Document(ElementProxy):
         the dots-per-inch (dpi) value specified in the image file, defaulting to 72 dpi
         if no value is specified, as is often the case.
         """
-        run = self.add_paragraph().add_run()
-        return run.add_picture(image_path_or_stream, width, height)
+        pass
 
     def add_section(self, start_type: WD_SECTION = WD_SECTION.NEW_PAGE):
         """Return a |Section| object newly added at the end of the document.
@@ -143,9 +126,7 @@ class Document(ElementProxy):
         The optional `start_type` argument must be a member of the :ref:`WdSectionStart`
         enumeration, and defaults to ``WD_SECTION.NEW_PAGE`` if not provided.
         """
-        new_sectPr = self._element.body.add_section_break()
-        new_sectPr.start_type = start_type
-        return Section(new_sectPr, self._part)
+        pass
 
     def add_table(self, rows: int, cols: int, style: str | _TableStyle | None = None):
         """Add a table having row and column counts of `rows` and `cols` respectively.
@@ -153,19 +134,17 @@ class Document(ElementProxy):
         `style` may be a table style object or a table style name. If `style` is |None|,
         the table inherits the default table style of the document.
         """
-        table = self._body.add_table(rows, cols, self._block_width)
-        table.style = style
-        return table
+        pass
 
     @property
     def comments(self) -> Comments:
         """A |Comments| object providing access to comments added to the document."""
-        return self._part.comments
+        pass
 
     @property
     def core_properties(self):
         """A |CoreProperties| object providing Dublin Core properties of document."""
-        return self._part.core_properties
+        pass
 
     @property
     def inline_shapes(self):
@@ -175,11 +154,11 @@ class Document(ElementProxy):
         text and behaving like a character glyph, being flowed like other text in a
         paragraph.
         """
-        return self._part.inline_shapes
+        pass
 
     def iter_inner_content(self) -> Iterator[Paragraph | Table]:
         """Generate each `Paragraph` or `Table` in this document in document order."""
-        return self._body.iter_inner_content()
+        pass
 
     @property
     def paragraphs(self) -> List[Paragraph]:
@@ -188,12 +167,12 @@ class Document(ElementProxy):
         Note that paragraphs within revision marks such as ``<w:ins>`` or ``<w:del>`` do
         not appear in this list.
         """
-        return self._body.paragraphs
+        pass
 
     @property
     def part(self) -> DocumentPart:
         """The |DocumentPart| object of this document."""
-        return self._part
+        pass
 
     def save(self, path_or_stream: str | IO[bytes]):
         """Save this document to `path_or_stream`.
@@ -201,22 +180,22 @@ class Document(ElementProxy):
         `path_or_stream` can be either a path to a filesystem location (a string) or a
         file-like object.
         """
-        self._part.save(path_or_stream)
+        pass
 
     @property
     def sections(self) -> Sections:
         """|Sections| object providing access to each section in this document."""
-        return Sections(self._element, self._part)
+        pass
 
     @property
     def settings(self) -> Settings:
         """A |Settings| object providing access to the document-level settings."""
-        return self._part.settings
+        pass
 
     @property
     def styles(self):
         """A |Styles| object providing access to the styles in this document."""
-        return self._part.styles
+        pass
 
     @property
     def tables(self) -> List[Table]:
@@ -227,23 +206,17 @@ class Document(ElementProxy):
         revision marks such as ``<w:ins>`` or ``<w:del>`` will also not appear in the
         list.
         """
-        return self._body.tables
+        pass
 
     @property
     def _block_width(self) -> Length:
         """A |Length| object specifying the space between margins in last section."""
-        section = self.sections[-1]
-        page_width = section.page_width or Inches(8.5)
-        left_margin = section.left_margin or Inches(1)
-        right_margin = section.right_margin or Inches(1)
-        return Emu(page_width - left_margin - right_margin)
+        pass
 
     @property
     def _body(self) -> _Body:
         """The |_Body| instance containing the content for this document."""
-        if self.__body is None:
-            self.__body = _Body(self._element.body, self)
-        return self.__body
+        pass
 
 
 class _Body(BlockItemContainer):
@@ -261,5 +234,4 @@ class _Body(BlockItemContainer):
 
         Section properties for the main document story, if present, are preserved.
         """
-        self._body.clear_content()
-        return self
+        pass

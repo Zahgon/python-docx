@@ -23,15 +23,9 @@ def Document(docx: str | IO[bytes] | None = None) -> DocumentObject:
     If `docx` is missing or ``None``, the built-in default document "template" is
     loaded.
     """
-    docx = _default_docx_path() if docx is None else docx
-    document_part = cast("DocumentPart", Package.open(docx).main_document_part)
-    if document_part.content_type != CT.WML_DOCUMENT_MAIN:
-        tmpl = "file '%s' is not a Word file, content type is '%s'"
-        raise ValueError(tmpl % (docx, document_part.content_type))
-    return document_part.document
+    pass
 
 
 def _default_docx_path():
     """Return the path to the built-in default .docx package."""
-    _thisdir = os.path.split(__file__)[0]
-    return os.path.join(_thisdir, "templates", "default.docx")
+    pass

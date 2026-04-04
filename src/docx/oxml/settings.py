@@ -124,15 +124,5 @@ class CT_Settings(BaseOxmlElement):
     @property
     def evenAndOddHeaders_val(self) -> bool:
         """Value of `w:evenAndOddHeaders/@w:val` or |None| if not present."""
-        evenAndOddHeaders = self.evenAndOddHeaders
-        if evenAndOddHeaders is None:
-            return False
-        return evenAndOddHeaders.val
+        pass
 
-    @evenAndOddHeaders_val.setter
-    def evenAndOddHeaders_val(self, value: bool | None):
-        if value is None or value is False:
-            self._remove_evenAndOddHeaders()
-            return
-
-        self.get_or_add_evenAndOddHeaders().val = value

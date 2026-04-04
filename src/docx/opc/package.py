@@ -41,30 +41,12 @@ class OpcPackage:
     def core_properties(self) -> CoreProperties:
         """|CoreProperties| object providing read/write access to the Dublin Core
         properties for this document."""
-        return self._core_properties_part.core_properties
+        pass
 
     def iter_rels(self) -> Iterator[_Relationship]:
         """Generate exactly one reference to each relationship in the package by
         performing a depth-first traversal of the rels graph."""
-
-        def walk_rels(
-            source: OpcPackage | Part, visited: list[Part] | None = None
-        ) -> Iterator[_Relationship]:
-            visited = [] if visited is None else visited
-            for rel in source.rels.values():
-                yield rel
-                if rel.is_external:
-                    continue
-                part = rel.target_part
-                if part in visited:
-                    continue
-                visited.append(part)
-                new_source = part
-                for rel in walk_rels(new_source, visited):
-                    yield rel
-
-        for rel in walk_rels(self):
-            yield rel
+        pass
 
     def iter_parts(self) -> Iterator[Part]:
         """Generate exactly one reference to each of the parts in the package by
@@ -94,7 +76,7 @@ class OpcPackage:
         use during load from a serialized package, where the rId is well known. Other
         methods exist for adding a new relationship to the package during processing.
         """
-        return self.rels.add_relationship(reltype, target, rId, is_external)
+        pass
 
     @property
     def main_document_part(self):
@@ -104,7 +86,7 @@ class OpcPackage:
         part for a PresentationML package, or a workbook part for a SpreadsheetML
         package.
         """
-        return self.part_related_by(RT.OFFICE_DOCUMENT)
+        pass
 
     def next_partname(self, template: str) -> PackURI:
         """Return a |PackURI| instance representing partname matching `template`.
@@ -123,10 +105,7 @@ class OpcPackage:
     @classmethod
     def open(cls, pkg_file: str | IO[bytes]) -> Self:
         """Return an |OpcPackage| instance loaded with the contents of `pkg_file`."""
-        pkg_reader = PackageReader.from_file(pkg_file)
-        package = cls()
-        Unmarshaller.unmarshal(pkg_reader, package, PartFactory)
-        return package
+        pass
 
     def part_related_by(self, reltype: str) -> Part:
         """Return part to which this package has a relationship of `reltype`.
@@ -134,12 +113,12 @@ class OpcPackage:
         Raises |KeyError| if no such relationship is found and |ValueError| if more than
         one such relationship is found.
         """
-        return self.rels.part_with_reltype(reltype)
+        pass
 
     @property
     def parts(self) -> list[Part]:
         """Return a list containing a reference to each of the parts in this package."""
-        return list(self.iter_parts())
+        pass
 
     def relate_to(self, part: Part, reltype: str):
         """Return rId key of new or existing relationship to `part`.
@@ -147,23 +126,20 @@ class OpcPackage:
         If a relationship of `reltype` to `part` already exists, its rId is returned. Otherwise a
         new relationship is created and that rId is returned.
         """
-        rel = self.rels.get_or_add(reltype, part)
-        return rel.rId
+        pass
 
     @lazyproperty
     def rels(self):
         """Return a reference to the |Relationships| instance holding the collection of
         relationships for this package."""
-        return Relationships(PACKAGE_URI.baseURI)
+        pass
 
     def save(self, pkg_file: str | IO[bytes]):
         """Save this package to `pkg_file`.
 
         `pkg_file` can be either a file-path or a file-like object.
         """
-        for part in self.parts:
-            part.before_marshal()
-        PackageWriter.write(pkg_file, self.rels, self.parts)
+        pass
 
     @property
     def _core_properties_part(self) -> CorePropertiesPart:
@@ -171,12 +147,7 @@ class OpcPackage:
 
         Creates a default core properties part if one is not present (not common).
         """
-        try:
-            return cast(CorePropertiesPart, self.part_related_by(RT.CORE_PROPERTIES))
-        except KeyError:
-            core_properties_part = CorePropertiesPart.default(self)
-            self.relate_to(core_properties_part, RT.CORE_PROPERTIES)
-            return core_properties_part
+        pass
 
 
 class Unmarshaller:
@@ -189,11 +160,7 @@ class Unmarshaller:
 
         Package relationships are added to `pkg`.
         """
-        parts = Unmarshaller._unmarshal_parts(pkg_reader, package, part_factory)
-        Unmarshaller._unmarshal_relationships(pkg_reader, package, parts)
-        for part in parts.values():
-            part.after_unmarshal()
-        package.after_unmarshal()
+        pass
 
     @staticmethod
     def _unmarshal_parts(pkg_reader, package, part_factory):
@@ -203,17 +170,11 @@ class Unmarshaller:
         Side-effect is that each part in `pkg_reader` is constructed using
         `part_factory`.
         """
-        parts = {}
-        for partname, content_type, reltype, blob in pkg_reader.iter_sparts():
-            parts[partname] = part_factory(partname, content_type, reltype, blob, package)
-        return parts
+        pass
 
     @staticmethod
     def _unmarshal_relationships(pkg_reader, package, parts):
         """Add a relationship to the source object corresponding to each of the
         relationships in `pkg_reader` with its target_part set to the actual target part
         in `parts`."""
-        for source_uri, srel in pkg_reader.iter_srels():
-            source = package if source_uri == "/" else parts[source_uri]
-            target = srel.target_ref if srel.is_external else parts[srel.target_partname]
-            source.load_rel(srel.reltype, target, srel.rId, srel.is_external)
+        pass

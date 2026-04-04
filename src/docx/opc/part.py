@@ -65,12 +65,12 @@ class Part:
         May be text or binary. Intended to be overridden by subclasses. Default behavior
         is to return load blob.
         """
-        return self._blob or b""
+        pass
 
     @property
     def content_type(self):
         """Content type of this part."""
-        return self._content_type
+        pass
 
     def drop_rel(self, rId: str):
         """Remove the relationship identified by `rId` if its reference count is less
@@ -78,12 +78,8 @@ class Part:
 
         Relationships with a reference count of 0 are implicit relationships.
         """
-        if self._rel_ref_count(rId) < 2:
-            del self.rels[rId]
+        pass
 
-    @classmethod
-    def load(cls, partname: PackURI, content_type: str, blob: bytes, package: Package):
-        return cls(partname, content_type, blob, package)
 
     def load_rel(self, reltype: str, target: Part | str, rId: str, is_external: bool = False):
         """Return newly added |_Relationship| instance of `reltype`.
@@ -94,25 +90,19 @@ class Part:
         use during load from a serialized package, where the rId is well-known. Other
         methods exist for adding a new relationship to a part when manipulating a part.
         """
-        return self.rels.add_relationship(reltype, target, rId, is_external)
+        pass
 
     @property
     def package(self):
         """|OpcPackage| instance this part belongs to."""
-        return self._package
+        pass
 
     @property
     def partname(self):
         """|PackURI| instance holding partname of this part, e.g.
         '/ppt/slides/slide1.xml'."""
-        return self._partname
+        pass
 
-    @partname.setter
-    def partname(self, partname: str):
-        if not isinstance(partname, PackURI):
-            tmpl = "partname must be instance of PackURI, got '%s'"
-            raise TypeError(tmpl % type(partname).__name__)
-        self._partname = partname
 
     def part_related_by(self, reltype: str) -> Part:
         """Return part to which this part has a relationship of `reltype`.
@@ -121,7 +111,7 @@ class Part:
         one such relationship is found. Provides ability to resolve implicitly related
         part, such as Slide -> SlideLayout.
         """
-        return self.rels.part_with_reltype(reltype)
+        pass
 
     def relate_to(self, target: Part | str, reltype: str, is_external: bool = False) -> str:
         """Return rId key of relationship of `reltype` to `target`.
@@ -129,37 +119,30 @@ class Part:
         The returned `rId` is from an existing relationship if there is one, otherwise a
         new relationship is created.
         """
-        if is_external:
-            return self.rels.get_or_add_ext_rel(reltype, cast(str, target))
-        else:
-            rel = self.rels.get_or_add(reltype, cast(Part, target))
-            return rel.rId
+        pass
 
     @property
     def related_parts(self):
         """Dictionary mapping related parts by rId, so child objects can resolve
         explicit relationships present in the part XML, e.g. sldIdLst to a specific
         |Slide| instance."""
-        return self.rels.related_parts
+        pass
 
     @lazyproperty
     def rels(self):
         """|Relationships| instance holding the relationships for this part."""
-        # -- prevent breakage in `python-docx-template` by retaining legacy `._rels` attribute --
-        self._rels = Relationships(self._partname.baseURI)
-        return self._rels
+        pass
 
     def target_ref(self, rId: str) -> str:
         """Return URL contained in target ref of relationship identified by `rId`."""
-        rel = self.rels[rId]
-        return rel.target_ref
+        pass
 
     def _rel_ref_count(self, rId: str) -> int:
         """Return the count of references in this part to the relationship identified by `rId`.
 
         Only an XML part can contain references, so this is 0 for `Part`.
         """
-        return 0
+        pass
 
 
 class PartFactory:
@@ -199,9 +182,7 @@ class PartFactory:
     def _part_cls_for(cls, content_type: str):
         """Return the custom part class registered for `content_type`, or the default
         part class if no custom class is registered for `content_type`."""
-        if content_type in cls.part_type_for:
-            return cls.part_type_for[content_type]
-        return cls.default_part_type
+        pass
 
 
 class XmlPart(Part):
@@ -217,19 +198,12 @@ class XmlPart(Part):
         super(XmlPart, self).__init__(partname, content_type, package=package)
         self._element = element
 
-    @property
-    def blob(self):
-        return serialize_part_xml(self._element)
 
     @property
     def element(self):
         """The root XML element of this XML part."""
         return self._element
 
-    @classmethod
-    def load(cls, partname: PackURI, content_type: str, blob: bytes, package: Package):
-        element = parse_xml(blob)
-        return cls(partname, content_type, element, package)
 
     @property
     def part(self):
@@ -238,10 +212,9 @@ class XmlPart(Part):
 
         That chain of delegation ends here for child objects.
         """
-        return self
+        pass
 
     def _rel_ref_count(self, rId: str) -> int:
         """Return the count of references in this part's XML to the relationship
         identified by `rId`."""
-        rIds = cast("list[str]", self._element.xpath("//@r:id"))
-        return len([_rId for _rId in rIds if _rId == rId])
+        pass

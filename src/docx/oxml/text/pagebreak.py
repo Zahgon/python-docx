@@ -41,13 +41,7 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
         should treat this paragraph the same as other paragraphs and split it if
         necessary in a folloing step or recursion.
         """
-        if not self == self._first_lrpb_in_p(self._enclosing_p):
-            raise ValueError("only defined on first rendered page-break in paragraph")
-
-        # -- splitting approach is different when break is inside a hyperlink --
-        return (
-            self._following_frag_in_hlink if self._is_in_hyperlink else self._following_frag_in_run
-        )
+        pass
 
     @property
     def follows_all_content(self) -> bool:
@@ -56,23 +50,7 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
         This is very uncommon case and may only occur in contrived or cases where the
         XML is edited by hand, but it is not precluded by the spec.
         """
-        # -- a page-break inside a hyperlink never meets these criteria (for our
-        # -- purposes at least) because it is considered "atomic" and always associated
-        # -- with the page it starts on.
-        if self._is_in_hyperlink:
-            return False
-
-        return bool(
-            # -- XPath will match zero-or-one w:lastRenderedPageBreak element --
-            self._enclosing_p.xpath(
-                # -- in first run of paragraph --
-                f"(./w:r)[last()]"
-                # -- all page-breaks --
-                f"/w:lastRenderedPageBreak"
-                # -- that are not preceded by any content-bearing elements --
-                f"[not(following-sibling::*[{self._run_inner_content_xpath}])]"
-            )
-        )
+        pass
 
     @property
     def precedes_all_content(self) -> bool:
@@ -81,22 +59,7 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
         This is a common case; it occurs whenever the page breaks on an even paragraph
         boundary.
         """
-        # -- a page-break inside a hyperlink never meets these criteria because there
-        # -- is always part of the hyperlink text before the page-break.
-        if self._is_in_hyperlink:
-            return False
-
-        return bool(
-            # -- XPath will match zero-or-one w:lastRenderedPageBreak element --
-            self._enclosing_p.xpath(
-                # -- in first run of paragraph --
-                f"./w:r[1]"
-                # -- all page-breaks --
-                f"/w:lastRenderedPageBreak"
-                # -- that are not preceded by any content-bearing elements --
-                f"[not(preceding-sibling::*[{self._run_inner_content_xpath}])]"
-            )
-        )
+        pass
 
     @property
     def preceding_fragment_p(self) -> CT_P:
@@ -109,13 +72,7 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
         page-break with this `w:lastRenderedPageBreak` element and all its following
         siblings removed.
         """
-        if not self == self._first_lrpb_in_p(self._enclosing_p):
-            raise ValueError("only defined on first rendered page-break in paragraph")
-
-        # -- splitting approach is different when break is inside a hyperlink --
-        return (
-            self._preceding_frag_in_hlink if self._is_in_hyperlink else self._preceding_frag_in_run
-        )
+        pass
 
     def _enclosing_hyperlink(self, lrpb: CT_LastRenderedPageBreak) -> CT_Hyperlink:
         """The `w:hyperlink` grandparent of this `w:lastRenderedPageBreak`.
@@ -123,22 +80,19 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
         Raises `IndexError` when this page-break has a `w:p` grandparent, so only call
         when `._is_in_hyperlink` is True.
         """
-        return lrpb.xpath("./parent::w:r/parent::w:hyperlink")[0]
+        pass
 
     @property
     def _enclosing_p(self) -> CT_P:
         """The `w:p` element parent or grandparent of this `w:lastRenderedPageBreak`."""
-        return self.xpath("./ancestor::w:p[1]")[0]
+        pass
 
     def _first_lrpb_in_p(self, p: CT_P) -> CT_LastRenderedPageBreak:
         """The first `w:lastRenderedPageBreak` element in `p`.
 
         Raises `ValueError` if there are no rendered page-breaks in `p`.
         """
-        lrpbs = p.xpath("./w:r/w:lastRenderedPageBreak | ./w:hyperlink/w:r/w:lastRenderedPageBreak")
-        if not lrpbs:
-            raise ValueError("no rendered page-breaks in paragraph element")
-        return lrpbs[0]
+        pass
 
     @lazyproperty
     def _following_frag_in_hlink(self) -> CT_P:
@@ -147,27 +101,7 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
         Note this is a *partial-function* and raises when `lrpb` is not inside a
         hyperlink.
         """
-        if not self._is_in_hyperlink:
-            raise ValueError("only defined on a rendered page-break in a hyperlink")
-
-        # -- work on a clone `w:p` so our mutations don't persist --
-        p = copy.deepcopy(self._enclosing_p)
-
-        # -- get this `w:lastRenderedPageBreak` in the cloned `w:p` (not self) --
-        lrpb = self._first_lrpb_in_p(p)
-
-        # -- locate `w:hyperlink` in which this `w:lastRenderedPageBreak` is found --
-        hyperlink = lrpb._enclosing_hyperlink(lrpb)
-
-        # -- delete all w:p inner-content preceding the hyperlink --
-        for e in hyperlink.xpath("./preceding-sibling::*[not(self::w:pPr)]"):
-            p.remove(e)
-
-        # -- remove the whole hyperlink, it belongs to the preceding-fragment-p --
-        hyperlink.getparent().remove(hyperlink)
-
-        # -- that's it, return the remaining fragment of `w:p` clone --
-        return p
+        pass
 
     @lazyproperty
     def _following_frag_in_run(self) -> CT_P:
@@ -175,34 +109,12 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
 
         Note this is a *partial-function* and raises when `lrpb` is inside a hyperlink.
         """
-        if self._is_in_hyperlink:
-            raise ValueError("only defined on a rendered page-break not in a hyperlink")
-
-        # -- work on a clone `w:p` so our mutations don't persist --
-        p = copy.deepcopy(self._enclosing_p)
-
-        # -- get this `w:lastRenderedPageBreak` in the cloned `w:p` (not self) --
-        lrpb = self._first_lrpb_in_p(p)
-
-        # -- locate `w:r` in which this `w:lastRenderedPageBreak` is found --
-        enclosing_r = lrpb.xpath("./parent::w:r")[0]
-
-        # -- delete all w:p inner-content preceding that run (but not w:pPr) --
-        for e in enclosing_r.xpath("./preceding-sibling::*[not(self::w:pPr)]"):
-            p.remove(e)
-
-        # -- then remove all run inner-content preceding this lrpb in its run (but not
-        # -- the `w:rPr`) and also remove the page-break itself
-        for e in lrpb.xpath("./preceding-sibling::*[not(self::w:rPr)]"):
-            enclosing_r.remove(e)
-        enclosing_r.remove(lrpb)
-
-        return p
+        pass
 
     @lazyproperty
     def _is_in_hyperlink(self) -> bool:
         """True when this page-break is embedded in a hyperlink run."""
-        return bool(self.xpath("./parent::w:r/parent::w:hyperlink"))
+        pass
 
     @lazyproperty
     def _preceding_frag_in_hlink(self) -> CT_P:
@@ -211,28 +123,7 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
         Note this is a *partial-function* and raises when `lrpb` is not inside a
         hyperlink.
         """
-        if not self._is_in_hyperlink:
-            raise ValueError("only defined on a rendered page-break in a hyperlink")
-
-        # -- work on a clone `w:p` so our mutations don't persist --
-        p = copy.deepcopy(self._enclosing_p)
-
-        # -- get this `w:lastRenderedPageBreak` in the cloned `w:p` (not self) --
-        lrpb = self._first_lrpb_in_p(p)
-
-        # -- locate `w:hyperlink` in which this `w:lastRenderedPageBreak` is found --
-        hyperlink = lrpb._enclosing_hyperlink(lrpb)
-
-        # -- delete all w:p inner-content following the hyperlink --
-        for e in hyperlink.xpath("./following-sibling::*"):
-            p.remove(e)
-
-        # -- remove this page-break from inside the hyperlink --
-        lrpb.getparent().remove(lrpb)
-
-        # -- that's it, the entire hyperlink goes into the preceding fragment so
-        # -- the hyperlink is not "split".
-        return p
+        pass
 
     @lazyproperty
     def _preceding_frag_in_run(self) -> CT_P:
@@ -240,39 +131,9 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
 
         Note this is a *partial-function* and raises when `lrpb` is inside a hyperlink.
         """
-        if self._is_in_hyperlink:
-            raise ValueError("only defined on a rendered page-break not in a hyperlink")
-
-        # -- work on a clone `w:p` so our mutations don't persist --
-        p = copy.deepcopy(self._enclosing_p)
-
-        # -- get this `w:lastRenderedPageBreak` in the cloned `w:p` (not self) --
-        lrpb = self._first_lrpb_in_p(p)
-
-        # -- locate `w:r` in which this `w:lastRenderedPageBreak` is found --
-        enclosing_r = lrpb.xpath("./parent::w:r")[0]
-
-        # -- delete all `w:p` inner-content following that run --
-        for e in enclosing_r.xpath("./following-sibling::*"):
-            p.remove(e)
-
-        # -- then delete all `w:r` inner-content following this lrpb in its run and
-        # -- also remove the page-break itself
-        for e in lrpb.xpath("./following-sibling::*"):
-            enclosing_r.remove(e)
-        enclosing_r.remove(lrpb)
-
-        return p
+        pass
 
     @lazyproperty
     def _run_inner_content_xpath(self) -> str:
         """XPath fragment matching any run inner-content elements."""
-        return (
-            "self::w:br"
-            " | self::w:cr"
-            " | self::w:drawing"
-            " | self::w:noBreakHyphen"
-            " | self::w:ptab"
-            " | self::w:t"
-            " | self::w:tab"
-        )
+        pass

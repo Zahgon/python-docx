@@ -54,30 +54,11 @@ class Comments:
         `initials` is an optional attribute, set to the empty string by default. Passing |None|
         for the `initials` parameter causes that attribute to be omitted from the XML.
         """
-        comment_elm = self._comments_elm.add_comment()
-        comment_elm.author = author
-        comment_elm.initials = initials
-        comment_elm.date = dt.datetime.now(dt.timezone.utc)
-        comment = Comment(comment_elm, self._comments_part)
-
-        if text == "":
-            return comment
-
-        para_text_iter = iter(text.split("\n"))
-
-        first_para_text = next(para_text_iter)
-        first_para = comment.paragraphs[0]
-        first_para.add_run(first_para_text)
-
-        for s in para_text_iter:
-            comment.add_paragraph(text=s)
-
-        return comment
+        pass
 
     def get(self, comment_id: int) -> Comment | None:
         """Return the comment identified by `comment_id`, or |None| if not found."""
-        comment_elm = self._comments_elm.get_comment_by_id(comment_id)
-        return Comment(comment_elm, self._comments_part) if comment_elm is not None else None
+        pass
 
 
 class Comment(BlockItemContainer):
@@ -105,14 +86,7 @@ class Comment(BlockItemContainer):
         When `style` is |None| or ommitted, the "CommentText" paragraph style is applied, which is
         the default style for comments.
         """
-        paragraph = super().add_paragraph(text, style)
-
-        # -- have to assign style directly to element because `paragraph.style` raises when
-        # -- a style is not present in the styles part
-        if style is None:
-            paragraph._p.style = "CommentText"  # pyright: ignore[reportPrivateUsage]
-
-        return paragraph
+        pass
 
     @property
     def author(self) -> str:
@@ -120,16 +94,13 @@ class Comment(BlockItemContainer):
 
         This field is required but can be set to the empty string.
         """
-        return self._comment_elm.author
+        pass
 
-    @author.setter
-    def author(self, value: str):
-        self._comment_elm.author = value
 
     @property
     def comment_id(self) -> int:
         """The unique identifier of this comment."""
-        return self._comment_elm.id
+        pass
 
     @property
     def initials(self) -> str | None:
@@ -138,11 +109,8 @@ class Comment(BlockItemContainer):
         This attribute is optional in the XML, returns |None| if not set. Assigning |None| removes
         any existing initials from the XML.
         """
-        return self._comment_elm.initials
+        pass
 
-    @initials.setter
-    def initials(self, value: str | None):
-        self._comment_elm.initials = value
 
     @property
     def text(self) -> str:
@@ -152,7 +120,7 @@ class Comment(BlockItemContainer):
 
         Paragraph boundaries are indicated with a newline (`"\\\\n"`)
         """
-        return "\n".join(p.text for p in self.paragraphs)
+        pass
 
     @property
     def timestamp(self) -> dt.datetime | None:
@@ -160,4 +128,4 @@ class Comment(BlockItemContainer):
 
         This attribute is optional in the XML, returns |None| if not set.
         """
-        return self._comment_elm.date
+        pass

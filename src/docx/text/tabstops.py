@@ -60,13 +60,11 @@ class TabStops(ElementProxy):
         can be specified by passing a member of the :ref:`WdTabLeader` enumeration as
         `leader`.
         """
-        tabs = self._pPr.get_or_add_tabs()
-        tab = tabs.insert_tab_in_order(position, alignment, leader)
-        return TabStop(tab)
+        pass
 
     def clear_all(self):
         """Remove all custom tab stops."""
-        self._pPr._remove_tabs()
+        pass
 
 
 class TabStop(ElementProxy):
@@ -86,11 +84,8 @@ class TabStop(ElementProxy):
 
         Read/write.
         """
-        return self._tab.val
+        pass
 
-    @alignment.setter
-    def alignment(self, value):
-        self._tab.val = value
 
     @property
     def leader(self):
@@ -100,11 +95,8 @@ class TabStop(ElementProxy):
         Assigning |None| produces the same result as assigning `WD_TAB_LEADER.SPACES`.
         Read/write.
         """
-        return self._tab.leader
+        pass
 
-    @leader.setter
-    def leader(self, value):
-        self._tab.leader = value
 
     @property
     def position(self):
@@ -113,11 +105,5 @@ class TabStop(ElementProxy):
 
         May be positive or negative. Read/write.
         """
-        return self._tab.pos
+        pass
 
-    @position.setter
-    def position(self, value):
-        tab = self._tab
-        tabs = tab.getparent()
-        self._tab = tabs.insert_tab_in_order(value, tab.val, tab.leader)
-        tabs.remove(tab)

@@ -36,15 +36,7 @@ class NamespacePrefixedTag(str):
         self._pfx, self._local_part = nstag.split(":")
         self._ns_uri = nsmap[self._pfx]
 
-    @property
-    def clark_name(self) -> str:
-        return "{%s}%s" % (self._ns_uri, self._local_part)
 
-    @classmethod
-    def from_clark_name(cls, clark_name: str) -> NamespacePrefixedTag:
-        nsuri, local_name = clark_name[1:].split("}")
-        nstag = "%s:%s" % (pfxmap[nsuri], local_name)
-        return cls(nstag)
 
     @property
     def local_part(self) -> str:
@@ -52,7 +44,7 @@ class NamespacePrefixedTag(str):
 
         E.g. "foobar" is returned for tag "f:foobar".
         """
-        return self._local_part
+        pass
 
     @property
     def nsmap(self) -> Dict[str, str]:
@@ -61,7 +53,7 @@ class NamespacePrefixedTag(str):
         Example: `{"f": "http://foo/bar"}`. This is handy for passing to xpath calls
         and other uses.
         """
-        return {self._pfx: self._ns_uri}
+        pass
 
     @property
     def nspfx(self) -> str:
@@ -69,7 +61,7 @@ class NamespacePrefixedTag(str):
 
         For example, "f" is returned for tag "f:foobar".
         """
-        return self._pfx
+        pass
 
     @property
     def nsuri(self) -> str:
@@ -78,7 +70,7 @@ class NamespacePrefixedTag(str):
         For example, "http://foo/bar" would be returned for tag "f:foobar" if the "f"
         prefix maps to "http://foo/bar" in nsmap.
         """
-        return self._ns_uri
+        pass
 
 
 def nsdecls(*prefixes: str) -> str:
@@ -94,7 +86,7 @@ def nspfxmap(*nspfxs: str) -> Dict[str, str]:
 
     Any number of namespace prefixes can be supplied, e.g. namespaces("a", "r", "p").
     """
-    return {pfx: nsmap[pfx] for pfx in nspfxs}
+    pass
 
 
 def qn(tag: str) -> str:

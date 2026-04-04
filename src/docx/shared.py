@@ -42,32 +42,32 @@ class Length(int):
     @property
     def cm(self):
         """The equivalent length expressed in centimeters (float)."""
-        return self / float(self._EMUS_PER_CM)
+        pass
 
     @property
     def emu(self):
         """The equivalent length expressed in English Metric Units (int)."""
-        return self
+        pass
 
     @property
     def inches(self):
         """The equivalent length expressed in inches (float)."""
-        return self / float(self._EMUS_PER_INCH)
+        pass
 
     @property
     def mm(self):
         """The equivalent length expressed in millimeters (float)."""
-        return self / float(self._EMUS_PER_MM)
+        pass
 
     @property
     def pt(self):
         """Floating point length in points."""
-        return self / float(self._EMUS_PER_PT)
+        pass
 
     @property
     def twips(self):
         """The equivalent length expressed in twips (int)."""
-        return int(round(self / float(self._EMUS_PER_TWIP)))
+        pass
 
 
 class Inches(Length):
@@ -143,10 +143,7 @@ class RGBColor(Tuple[int, int, int]):
     @classmethod
     def from_string(cls, rgb_hex_str: str) -> RGBColor:
         """Return a new instance from an RGB color hex string like ``'3C2F80'``."""
-        r = int(rgb_hex_str[:2], 16)
-        g = int(rgb_hex_str[2:4], 16)
-        b = int(rgb_hex_str[4:], 16)
-        return cls(r, g, b)
+        pass
 
 
 T = TypeVar("T")
@@ -269,9 +266,7 @@ def write_only_property(f: Callable[[Any, Any], None]):
     Creates a property (descriptor attribute) that accepts assignment, but not getattr
     (use in an expression).
     """
-    docstring = f.__doc__
-
-    return property(fset=f, doc=docstring)
+    pass
 
 
 class ElementProxy:
@@ -311,9 +306,7 @@ class ElementProxy:
     @property
     def part(self) -> XmlPart:
         """The package part containing this object."""
-        if self._parent is None:
-            raise ValueError("part is not accessible from this element")
-        return self._parent.part
+        pass
 
 
 class Parented:
@@ -330,7 +323,7 @@ class Parented:
     @property
     def part(self) -> XmlPart:
         """The package part containing this object."""
-        return self._parent.part
+        pass
 
 
 class StoryChild:
@@ -350,7 +343,7 @@ class StoryChild:
     @property
     def part(self) -> StoryPart:
         """The package part containing this object."""
-        return self._parent.part
+        pass
 
 
 class TextAccumulator:
@@ -367,7 +360,7 @@ class TextAccumulator:
 
     def push(self, text: str) -> None:
         """Add a text fragment to the accumulator."""
-        self._texts.append(text)
+        pass
 
     def pop(self) -> Iterator[str]:
         """Generate sero-or-one str from those accumulated.
@@ -375,8 +368,4 @@ class TextAccumulator:
         Using `yield from accum.pop()` in a generator setting avoids producing an empty
         string when no text is in the accumulator.
         """
-        if not self._texts:
-            return
-        text = self._separator.join(self._texts)
-        self._texts.clear()
-        yield text
+        pass
